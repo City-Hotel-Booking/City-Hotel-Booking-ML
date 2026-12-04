@@ -67,9 +67,23 @@ variance. Clustering and internal metrics use the original prepared features.
 - Three baseline runners, saved results, task reports and tests.
 - Successful baseline execution in the shared submission environment.
 
-**Verification:** 122 tests and two subtests passed in the integrated suite.
+**Historical M1 verification:** 122 tests and two subtests passed in the integrated suite.
 Clustering preparation passed 15/15 checks. The independent data verifier
 also passed its 31 unittest checks; these counts overlap with the full suite.
+
+## M2 shared evaluation support
+
+Member 2 provides training-only group-aware CV, aligned duplicate IDs,
+bounded grid/random search, reusable original/PCA/LDA pipelines and integrity
+tests. Zeina's booking-input validator is reused by the new pipelines/checks.
+The frozen source, outer split, feature policy and M1 evidence are preserved.
+
+See the [owner usage guide](docs/member2_m2.md),
+[development protocol](reports/development_protocol_m2.md),
+[M2 leakage audit](reports/leakage_audit_m2.md) and
+[Member 2 execution handoff](reports/handoff_member2_m2.md).
+Model owners still supply their baseline/tuned comparisons, final selections
+and test results; application/release integration remains with Makarious.
 
 ## Dataset and evaluation
 
@@ -153,7 +167,8 @@ Paths in configuration files are relative to the project root.
 | `reports/` | Task reports, data findings, decisions and leakage audit |
 | `docs/` | Code and task-specific guides |
 | `tests/` · `scripts/` | Automated checks and output verification |
-| `app/` · `src/inference/` · `src/tuning/` | Planned M2 extensions |
+| `src/tuning/` | Shared group-aware supervised CV/search and verification |
+| `app/` · `src/inference/` | Planned M2 application/inference integration |
 | `artifacts/` | Local fitted objects, excluded from Git |
 
 ## Team

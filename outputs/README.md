@@ -74,3 +74,17 @@ Do not store raw or processed dataset copies in result folders.
 
 Relevant result JSON/CSV files and report figures may be committed.
 Review regenerated output differences before staging them.
+
+## M2 shared preparation evidence
+
+`evaluation_m2/fold_manifest.csv` contains source row IDs and each supervised
+task's held-out training-fold assignment. IDs are metadata, not model inputs.
+`evaluation_m2/verification.json` records group containment, representation
+checks, PCA variance, environment and protected-file hashes. It contains no
+validation/final-test model scores. Reproduce with `python -m src.tuning.checks`
+using the shared environment; choose a fresh `--output-dir` for later reruns.
+
+Owner M2 search records use new task-specific filenames and retain the common
+result fields plus stage, search space/trials, scoring, fold fingerprint,
+representation, runtime environment and code revision. Existing evidence is
+protected with `save_result(..., overwrite=False)`. See the Member 2 guide.
