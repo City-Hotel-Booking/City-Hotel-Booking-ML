@@ -1,0 +1,18 @@
+{
+  "LeadTime": 21,
+  "ArrivalDateYear": 2017,
+  "ArrivalDateMonth": "July",
+  "ArrivalDateWeekNumber": 28,
+  "ArrivalDateDayOfMonth": 15,
+  "Adults": 2,
+  "Children": null,
+  "Babies": 0,
+  "Meal": "BB",
+  "MarketSegment": "Direct",
+  "DistributionChannel": "Direct",
+  "IsRepeatedGuest": 0,
+  "PreviousCancellations": 0,
+  "PreviousBookingsNotCanceled": 0,
+  "ReservedRoomType": "A",
+  "CustomerType": "Transient"
+}

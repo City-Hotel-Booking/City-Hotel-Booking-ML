@@ -1,0 +1,56 @@
+{
+  "dataset_sha256": "6796f5b9b2b9e7281662b29730fc2880f8e614107d0d14d09be2ede1a6e605a4",
+  "split_version": "m1-group-stratified-v1",
+  "subset": "train",
+  "training_rows": 55532,
+  "adr_review": {
+    "finite_rows": 55532,
+    "maximum_finite_adr": 451.5,
+    "zero_adr": 785,
+    "zero_nights": 224,
+    "zero_guests_complete_counts": 100,
+    "canceled": 23172,
+    "zero_adr_and_zero_nights": 224,
+    "zero_adr_and_zero_guests": 82,
+    "zero_nights_and_zero_guests": 46,
+    "zero_adr_and_canceled": 53,
+    "zero_adr_nights_or_guests": 803,
+    "candidate_population_sizes": {
+      "all_finite_adr": {
+        "retained": 55532,
+        "excluded_from_finite_adr": 0,
+        "retained_cancellations": 23172
+      },
+      "positive_adr_only": {
+        "retained": 54747,
+        "excluded_from_finite_adr": 785,
+        "retained_cancellations": 23119
+      },
+      "positive_nights_only": {
+        "retained": 55308,
+        "excluded_from_finite_adr": 224,
+        "retained_cancellations": 23157
+      },
+      "noncanceled_only": {
+        "retained": 32360,
+        "excluded_from_finite_adr": 23172,
+        "retained_cancellations": 0
+      },
+      "noncanceled_positive_adr_and_nights": {
+        "retained": 31628,
+        "excluded_from_finite_adr": 23904,
+        "retained_cancellations": 0
+      }
+    }
+  },
+  "input_review": {
+    "missing_children": 1,
+    "comparable_arrival_weeks": 55532,
+    "week_differs_from_iso": 29146,
+    "week_differs_from_sunday_start": 0,
+    "repeated_guest": 1328,
+    "positive_previous_cancellations": 4875,
+    "positive_previous_bookings_not_canceled": 958,
+    "either_positive_history_count": 5571
+  }
+}
