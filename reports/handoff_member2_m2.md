@@ -58,5 +58,38 @@ Executed in that shared environment on 4 December 2026:
   not used, preserving M1 `outputs/verification.json`.
 - `git diff --check`: passed; new guide relative links resolve.
 
-The training-fold representation check is recorded separately after the
-implementation commit so its evidence can identify an immutable code revision.
+The real-H2 training-fold check passed on the clean implementation snapshot
+`103634fbe9a00a17a6c37a14d4d3cef7798cda5d` in 52.00 seconds. Its receipts are
+[verification.json](../outputs/evaluation_m2/verification.json) and
+[fold_manifest.csv](../outputs/evaluation_m2/fold_manifest.csv).
+
+| Verification | Observed result |
+| --- | --- |
+| Eligible rows and exact groups | 55,532 rows / 30,050 groups in each supervised task |
+| Outer and inner group containment | No crossings; every eligible row held out once |
+| Training-only representations | 25 successful fold/representation fits: regression original/PCA and classification original/PCA/LDA across five folds each |
+| PCA default | 21 components in every fold, retaining at least 95% variance |
+| Binary LDA | One component in every classification fold |
+| Zeina booking payload | Transforms successfully using every fitted fold representation |
+| Environment | Python 3.13.6 and every shared direct pin matched |
+| Source/outer assignment protection | H2, split manifest and split metadata hashes unchanged |
+| Model/final-test evaluation | No model estimator fitted; neither validation nor final test scored |
+
+The regression held-out fold sizes are 10,789 / 10,918 / 11,886 / 10,955 /
+10,984. Classification sizes are 11,106 / 11,106 / 11,107 / 11,106 / 11,107.
+Unequal group sizes explain the regression imbalance; primary search scores
+average fold scores as specified in the protocol. These checks do not satisfy
+the owners' required model-performance comparisons.
+
+The fold fingerprints are:
+
+```text
+regression:     369f17b95f14d79a131b8924f54bad26a67e1ba565179fe5e6271839344f71a4
+classification: dff3312f931837e6ed12f0ddb48b898e1cbe0d7552151e5be7aed5c7c7e0df33
+```
+
+The implementation snapshot is recorded separately from the later evidence
+commit. Existing M1 experiment outputs, milestone/task reports and M1 audit,
+shared requirements, feature policy and split/preprocessing builders have no
+diff from the merged base. Regenerating both tasks' folds also reproduced the
+recorded fingerprints and every assignment in the committed CSV.

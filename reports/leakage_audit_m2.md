@@ -67,7 +67,11 @@ fold-fit row boundaries, reducer training state, unseen values, schema guards,
 dense allocation failure, hidden-CV rejection, search provenance and save/load.
 The reproducible real-H2 check is `python -B -m src.tuning.checks`.
 
-`outputs/evaluation_m2/verification.json` and `fold_manifest.csv`, when generated,
-record all training folds and their original/PCA/LDA transformation checks.
-They are preparation evidence, not model-comparison results. Test-suite and
-environment execution receipts are documented in the Member 2 M2 handoff.
+[verification.json](../outputs/evaluation_m2/verification.json) and
+[fold_manifest.csv](../outputs/evaluation_m2/fold_manifest.csv) record the
+passing real-H2 training-fold checks on clean code revision `103634f`.
+All 25 fold/representation combinations passed, with no estimator fitting,
+validation scoring or final-test evaluation. The shared Python 3.13.6 pins
+matched, and source/outer assignment hashes stayed unchanged. These are
+preparation results, not model-comparison results. Full execution receipts
+are in [the Member 2 M2 handoff](handoff_member2_m2.md).

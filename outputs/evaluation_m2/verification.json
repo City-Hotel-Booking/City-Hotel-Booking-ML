@@ -1,0 +1,768 @@
+{
+  "status": "PASS",
+  "integrity_status": "PASS",
+  "protocol": {
+    "protocol_version": "m2-group-cv-v1",
+    "n_splits": 5,
+    "seed": 42,
+    "regression_scoring": "neg_mean_absolute_error",
+    "classification_scoring": "f1",
+    "search_n_jobs": 1,
+    "final_fit": "train_only"
+  },
+  "tasks": {
+    "regression": {
+      "context": {
+        "task": "regression",
+        "data_checksum": "6796f5b9b2b9e7281662b29730fc2880f8e614107d0d14d09be2ede1a6e605a4",
+        "split_version": "m1-group-stratified-v1",
+        "feature_policy_version": "m1-draft-1",
+        "evaluation_pool": "train",
+        "source_training_rows": 55532,
+        "eligible_training_rows": 55532,
+        "excluded_nonfinite_adr": 0,
+        "population": "all_bookings_with_finite_adr",
+        "scientific_status": "provisional snapshot features; see reports/decisions.md",
+        "grouping": "SHA-256 of all 31 source fields after trim/NULL normalization"
+      },
+      "duplicate_groups": 30050,
+      "fold_fingerprint": "369f17b95f14d79a131b8924f54bad26a67e1ba565179fe5e6271839344f71a4",
+      "folds": [
+        {
+          "fold": 0,
+          "train_rows": 44743,
+          "held_out_rows": 10789,
+          "group_overlap": 0,
+          "representations": {
+            "original": {
+              "train_shape": [
+                44743,
+                49
+              ],
+              "held_out_shape": [
+                10789,
+                49
+              ],
+              "booking_input_compatible": true,
+              "finite": true
+            },
+            "pca": {
+              "train_shape": [
+                44743,
+                21
+              ],
+              "held_out_shape": [
+                10789,
+                21
+              ],
+              "booking_input_compatible": true,
+              "finite": true,
+              "explained_variance_ratio": [
+                0.14488636268612864,
+                0.13241638989762136,
+                0.09508952306738654,
+                0.083122906497548,
+                0.07774838428868407,
+                0.07602591070385979,
+                0.06903789496289185,
+                0.05405793100284044,
+                0.0424067079469873,
+                0.036182672939141305,
+                0.02370798178833951,
+                0.02237873209616966,
+                0.019136218455850833,
+                0.017354423993790738,
+                0.01365129540589948,
+                0.009656900834881781,
+                0.008167269141802174,
+                0.008013015756105926,
+                0.007929472031505869,
+                0.007298255943316693,
+                0.006963929176988828
+              ],
+              "retained_variance": 0.9552321786177409
+            }
+          }
+        },
+        {
+          "fold": 1,
+          "train_rows": 44614,
+          "held_out_rows": 10918,
+          "group_overlap": 0,
+          "representations": {
+            "original": {
+              "train_shape": [
+                44614,
+                50
+              ],
+              "held_out_shape": [
+                10918,
+                50
+              ],
+              "booking_input_compatible": true,
+              "finite": true
+            },
+            "pca": {
+              "train_shape": [
+                44614,
+                21
+              ],
+              "held_out_shape": [
+                10918,
+                21
+              ],
+              "booking_input_compatible": true,
+              "finite": true,
+              "explained_variance_ratio": [
+                0.14628003302638826,
+                0.1309647819776834,
+                0.0950900701027289,
+                0.08289444286519065,
+                0.07793046529246228,
+                0.07577811623586181,
+                0.06873945623199441,
+                0.05276490388195079,
+                0.04494718406350329,
+                0.03522559142922573,
+                0.02406756123916326,
+                0.022328635113607064,
+                0.018654786138304062,
+                0.017368229545713203,
+                0.013793433253045401,
+                0.009797249145614938,
+                0.008097325576560349,
+                0.008044588296383185,
+                0.00779140939439159,
+                0.007292006716457277,
+                0.007052872281671441
+              ],
+              "retained_variance": 0.9549031418079014
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 43646,
+          "held_out_rows": 11886,
+          "group_overlap": 0,
+          "representations": {
+            "original": {
+              "train_shape": [
+                43646,
+                50
+              ],
+              "held_out_shape": [
+                11886,
+                50
+              ],
+              "booking_input_compatible": true,
+              "finite": true
+            },
+            "pca": {
+              "train_shape": [
+                43646,
+                21
+              ],
+              "held_out_shape": [
+                11886,
+                21
+              ],
+              "booking_input_compatible": true,
+              "finite": true,
+              "explained_variance_ratio": [
+                0.14546985533554502,
+                0.1297664647311218,
+                0.09629529812122499,
+                0.08244039521526438,
+                0.0774688604391373,
+                0.07623913220188022,
+                0.06889328370381961,
+                0.052537099013444985,
+                0.04488577172831736,
+                0.03685820307202848,
+                0.02390563976338581,
+                0.022188538521480672,
+                0.018867912510934285,
+                0.01743851612321918,
+                0.013680266559623826,
+                0.009796741390854364,
+                0.008019897013036417,
+                0.007865733341797162,
+                0.007797477088826192,
+                0.0074741185178023965,
+                0.007297962395328076
+              ],
+              "retained_variance": 0.9551871667880725
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 44577,
+          "held_out_rows": 10955,
+          "group_overlap": 0,
+          "representations": {
+            "original": {
+              "train_shape": [
+                44577,
+                50
+              ],
+              "held_out_shape": [
+                10955,
+                50
+              ],
+              "booking_input_compatible": true,
+              "finite": true
+            },
+            "pca": {
+              "train_shape": [
+                44577,
+                21
+              ],
+              "held_out_shape": [
+                10955,
+                21
+              ],
+              "booking_input_compatible": true,
+              "finite": true,
+              "explained_variance_ratio": [
+                0.1428186397516875,
+                0.13270288663387944,
+                0.09568117990710724,
+                0.0830763627617759,
+                0.07759071378040355,
+                0.07568886827556366,
+                0.06918479522342288,
+                0.054644324955950445,
+                0.0420274948581782,
+                0.03630731692498636,
+                0.02406353627774465,
+                0.02298503614568678,
+                0.0185929681291346,
+                0.017312355628040215,
+                0.013910292768442818,
+                0.009879152947492403,
+                0.008202802653532465,
+                0.00798566824674176,
+                0.0077908929084201176,
+                0.007474223186366987,
+                0.007277543199805039
+              ],
+              "retained_variance": 0.9551970551643632
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "train_rows": 44548,
+          "held_out_rows": 10984,
+          "group_overlap": 0,
+          "representations": {
+            "original": {
+              "train_shape": [
+                44548,
+                50
+              ],
+              "held_out_shape": [
+                10984,
+                50
+              ],
+              "booking_input_compatible": true,
+              "finite": true
+            },
+            "pca": {
+              "train_shape": [
+                44548,
+                21
+              ],
+              "held_out_shape": [
+                10984,
+                21
+              ],
+              "booking_input_compatible": true,
+              "finite": true,
+              "explained_variance_ratio": [
+                0.14611895734000063,
+                0.13168451964068908,
+                0.09447168049336074,
+                0.08286129515537986,
+                0.07778578857812792,
+                0.07591938631800683,
+                0.0690810779060857,
+                0.05363533638756069,
+                0.042532807767620834,
+                0.036874544839668136,
+                0.023961330143750872,
+                0.02196823786041383,
+                0.01922275402954133,
+                0.01706219576662424,
+                0.013750504003346278,
+                0.009609130089416225,
+                0.008072640749875412,
+                0.007944011247360418,
+                0.007851851008383879,
+                0.007391639102684975,
+                0.007169364309557422
+              ],
+              "retained_variance": 0.9549690527374554
+            }
+          }
+        }
+      ]
+    },
+    "classification": {
+      "context": {
+        "task": "classification",
+        "data_checksum": "6796f5b9b2b9e7281662b29730fc2880f8e614107d0d14d09be2ede1a6e605a4",
+        "split_version": "m1-group-stratified-v1",
+        "feature_policy_version": "m1-draft-1",
+        "evaluation_pool": "train",
+        "source_training_rows": 55532,
+        "eligible_training_rows": 55532,
+        "excluded_nonfinite_adr": 0,
+        "population": "all_valid_binary_training_labels",
+        "scientific_status": "provisional snapshot features; see reports/decisions.md",
+        "grouping": "SHA-256 of all 31 source fields after trim/NULL normalization"
+      },
+      "duplicate_groups": 30050,
+      "fold_fingerprint": "dff3312f931837e6ed12f0ddb48b898e1cbe0d7552151e5be7aed5c7c7e0df33",
+      "folds": [
+        {
+          "fold": 0,
+          "train_rows": 44426,
+          "held_out_rows": 11106,
+          "group_overlap": 0,
+          "representations": {
+            "original": {
+              "train_shape": [
+                44426,
+                49
+              ],
+              "held_out_shape": [
+                11106,
+                49
+              ],
+              "booking_input_compatible": true,
+              "finite": true
+            },
+            "pca": {
+              "train_shape": [
+                44426,
+                21
+              ],
+              "held_out_shape": [
+                11106,
+                21
+              ],
+              "booking_input_compatible": true,
+              "finite": true,
+              "explained_variance_ratio": [
+                0.14427391997611017,
+                0.13066079303490138,
+                0.09538527646726119,
+                0.08286260536661655,
+                0.07779681332015319,
+                0.07612830226685496,
+                0.06881107374083047,
+                0.05379122155226363,
+                0.04373923205131649,
+                0.036247440631688777,
+                0.02388695982301804,
+                0.022546254981713795,
+                0.01893724770130875,
+                0.017454254527210424,
+                0.013670165661367735,
+                0.009800537177462673,
+                0.008196285955762111,
+                0.007989458651120126,
+                0.007771565857946151,
+                0.007400870174998087,
+                0.007142185155366851
+              ],
+              "retained_variance": 0.9544924640752717
+            },
+            "lda": {
+              "train_shape": [
+                44426,
+                1
+              ],
+              "held_out_shape": [
+                11106,
+                1
+              ],
+              "booking_input_compatible": true,
+              "finite": true
+            }
+          },
+          "class_counts": {
+            "train": {
+              "0": 25888,
+              "1": 18538
+            },
+            "held_out": {
+              "0": 6472,
+              "1": 4634
+            }
+          }
+        },
+        {
+          "fold": 1,
+          "train_rows": 44426,
+          "held_out_rows": 11106,
+          "group_overlap": 0,
+          "representations": {
+            "original": {
+              "train_shape": [
+                44426,
+                50
+              ],
+              "held_out_shape": [
+                11106,
+                50
+              ],
+              "booking_input_compatible": true,
+              "finite": true
+            },
+            "pca": {
+              "train_shape": [
+                44426,
+                21
+              ],
+              "held_out_shape": [
+                11106,
+                21
+              ],
+              "booking_input_compatible": true,
+              "finite": true,
+              "explained_variance_ratio": [
+                0.14565253541871345,
+                0.13188995959154207,
+                0.09452428020913088,
+                0.08263006262170182,
+                0.07752387191778723,
+                0.07615525541187668,
+                0.06855590873574201,
+                0.053432637702747254,
+                0.043276697168993176,
+                0.03673747282163278,
+                0.023999108496505057,
+                0.02260769219943627,
+                0.019089500372011563,
+                0.017160762762361503,
+                0.01377731574930695,
+                0.009787131511971569,
+                0.00814965840774315,
+                0.008083595638300313,
+                0.007908438055901112,
+                0.007402720124148021,
+                0.007055448997345252
+              ],
+              "retained_variance": 0.955400053914898
+            },
+            "lda": {
+              "train_shape": [
+                44426,
+                1
+              ],
+              "held_out_shape": [
+                11106,
+                1
+              ],
+              "booking_input_compatible": true,
+              "finite": true
+            }
+          },
+          "class_counts": {
+            "train": {
+              "0": 25888,
+              "1": 18538
+            },
+            "held_out": {
+              "0": 6472,
+              "1": 4634
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 44425,
+          "held_out_rows": 11107,
+          "group_overlap": 0,
+          "representations": {
+            "original": {
+              "train_shape": [
+                44425,
+                50
+              ],
+              "held_out_shape": [
+                11107,
+                50
+              ],
+              "booking_input_compatible": true,
+              "finite": true
+            },
+            "pca": {
+              "train_shape": [
+                44425,
+                21
+              ],
+              "held_out_shape": [
+                11107,
+                21
+              ],
+              "booking_input_compatible": true,
+              "finite": true,
+              "explained_variance_ratio": [
+                0.1450044949213599,
+                0.13305339724512932,
+                0.09590702238151295,
+                0.08324880812959806,
+                0.07776561010599405,
+                0.07552220325539644,
+                0.06906965453682479,
+                0.05287097027495949,
+                0.04299050162093465,
+                0.0357632955458293,
+                0.024075538400101848,
+                0.02236678265300687,
+                0.01873744946334802,
+                0.017470931874233764,
+                0.013727692274762908,
+                0.00961574695441375,
+                0.008118841141519945,
+                0.00791432166827858,
+                0.00784610281612594,
+                0.007446268984540395,
+                0.007183840378281382
+              ],
+              "retained_variance": 0.9556994746261523
+            },
+            "lda": {
+              "train_shape": [
+                44425,
+                1
+              ],
+              "held_out_shape": [
+                11107,
+                1
+              ],
+              "booking_input_compatible": true,
+              "finite": true
+            }
+          },
+          "class_counts": {
+            "train": {
+              "0": 25888,
+              "1": 18537
+            },
+            "held_out": {
+              "0": 6472,
+              "1": 4635
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 44426,
+          "held_out_rows": 11106,
+          "group_overlap": 0,
+          "representations": {
+            "original": {
+              "train_shape": [
+                44426,
+                50
+              ],
+              "held_out_shape": [
+                11106,
+                50
+              ],
+              "booking_input_compatible": true,
+              "finite": true
+            },
+            "pca": {
+              "train_shape": [
+                44426,
+                21
+              ],
+              "held_out_shape": [
+                11106,
+                21
+              ],
+              "booking_input_compatible": true,
+              "finite": true,
+              "explained_variance_ratio": [
+                0.14506426575123563,
+                0.13082898963044093,
+                0.09555262628235169,
+                0.08306255699343035,
+                0.07801424397842086,
+                0.07609157060950685,
+                0.06954649829532489,
+                0.05359893448146815,
+                0.043511055874205624,
+                0.03578652302763653,
+                0.02356983428846956,
+                0.02211569099231256,
+                0.018939932751716577,
+                0.01724804706606426,
+                0.013754286680396114,
+                0.009774405959635428,
+                0.008043448826688745,
+                0.007875898538038197,
+                0.007875130656034153,
+                0.00734696341793322,
+                0.0071594470517172635
+              ],
+              "retained_variance": 0.9547603511530275
+            },
+            "lda": {
+              "train_shape": [
+                44426,
+                1
+              ],
+              "held_out_shape": [
+                11106,
+                1
+              ],
+              "booking_input_compatible": true,
+              "finite": true
+            }
+          },
+          "class_counts": {
+            "train": {
+              "0": 25888,
+              "1": 18538
+            },
+            "held_out": {
+              "0": 6472,
+              "1": 4634
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "train_rows": 44425,
+          "held_out_rows": 11107,
+          "group_overlap": 0,
+          "representations": {
+            "original": {
+              "train_shape": [
+                44425,
+                50
+              ],
+              "held_out_shape": [
+                11107,
+                50
+              ],
+              "booking_input_compatible": true,
+              "finite": true
+            },
+            "pca": {
+              "train_shape": [
+                44425,
+                21
+              ],
+              "held_out_shape": [
+                11107,
+                21
+              ],
+              "booking_input_compatible": true,
+              "finite": true,
+              "explained_variance_ratio": [
+                0.14556871337193075,
+                0.13069213631990007,
+                0.09532174140134682,
+                0.08249510419281571,
+                0.07775764597676185,
+                0.0759099390061262,
+                0.06885555380565477,
+                0.05385857077386456,
+                0.043558287317452885,
+                0.0367320588627733,
+                0.024012767667030987,
+                0.022392176789989972,
+                0.018754583844749102,
+                0.017206548583051297,
+                0.01385299266319778,
+                0.009800130899139243,
+                0.00804706642536454,
+                0.007886699902241287,
+                0.007804430526291658,
+                0.00744029551494165,
+                0.007182250325662627
+              ],
+              "retained_variance": 0.9551296941702871
+            },
+            "lda": {
+              "train_shape": [
+                44425,
+                1
+              ],
+              "held_out_shape": [
+                11107,
+                1
+              ],
+              "booking_input_compatible": true,
+              "finite": true
+            }
+          },
+          "class_counts": {
+            "train": {
+              "0": 25888,
+              "1": 18537
+            },
+            "held_out": {
+              "0": 6472,
+              "1": 4635
+            }
+          }
+        }
+      ]
+    }
+  },
+  "environment": {
+    "status": "PASS",
+    "expected": {
+      "python": "3.13.6",
+      "joblib": "1.6.0",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.4",
+      "pandas": "3.1.0",
+      "PyYAML": "6.0.3",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "seaborn": "0.13.2",
+      "threadpoolctl": "3.7.0",
+      "pytest": "9.2.0"
+    },
+    "actual": {
+      "python": "3.13.6",
+      "scikit-learn": "1.9.1",
+      "threadpoolctl": "3.7.0",
+      "seaborn": "0.13.2",
+      "joblib": "1.6.0",
+      "numpy": "2.5.4",
+      "pytest": "9.2.0",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2",
+      "pandas": "3.1.0",
+      "PyYAML": "6.0.3"
+    },
+    "mismatches": {}
+  },
+  "code": {
+    "revision": "103634fbe9a00a17a6c37a14d4d3cef7798cda5d",
+    "working_tree_dirty": false
+  },
+  "protected_file_hashes": {
+    "data\\H2.csv": "6796f5b9b2b9e7281662b29730fc2880f8e614107d0d14d09be2ede1a6e605a4",
+    "outputs\\data\\split_manifest.csv": "4b07b6932492ce04a0df57f9c2926d48040babafb80b983b01e5b0314a118873",
+    "outputs\\data\\split_metadata.json": "861b875623221915e433f0efe1645cee98624bdc79d375e44a0c502591358a26"
+  },
+  "protected_files_unchanged": true,
+  "model_estimators_fitted": false,
+  "validation_set_evaluated": false,
+  "test_set_evaluated": false,
+  "verification_seconds": 51.99720739999975,
+  "scope": "Training-fold transformation/integrity verification, not owner model-comparison evidence."
+}
