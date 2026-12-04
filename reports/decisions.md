@@ -1,6 +1,6 @@
 # Shared experiment decisions
 
-Status: **Member 2 draft, awaiting team review**. Updated **4 November 2026**.
+Status: **Draft, awaiting scientific approval**. Updated **4 December 2026**.
 The booking-time feature policy is m1-draft-1. Proposed settings are recorded
 in config.yaml; they are not evidence that the team has approved or run them.
 Record the reviewers and approval date here before calling a decision final.
@@ -131,3 +131,23 @@ This update records the use of existing policies; it does not change the
 manifest, feature lists or preprocessing and therefore does not increment
 either version. Any later scientific decision that changes them needs a new
 version and rerun of affected experiments.
+
+## Milestone 2 data-quality review on 4 December 2026
+
+The H2 checksum matches the frozen split. The validator and demo use
+`m1-draft-1`. The [data-quality review](data_review_m2.md) uses
+`m1-group-stratified-v1`. All proposals below are pending approval.
+[Training counts](../outputs/data/m2_training_review.json)
+
+| Decision to approve | Proposed choice and supporting evidence | Reviewers |
+| --- | --- | --- |
+| ADR target and population | Predict recorded ADR from all finite values, including zero rates, zero-night bookings, cancellations and extreme rates. Fix any alternative rule and its business rationale before evaluation. | Zeina, Paula, Michael |
+| Prediction time and fields | Use initial booking entry and describe H2 results as snapshot performance. Verify mutable fields and agree on any changes before comparing models. | Zeina, Paula, Youssef, Aya, Michael |
+| History cutoff | Count outcomes known at booking entry. Verify the repeated-guest profile rule separately. Decide how to handle H2 history fields whose timing cannot be verified. | Zeina, Paula, Youssef and Michael for supervised inputs. Aya and Michael for `IsRepeatedGuest` in clustering. |
+| Missing values and inactive identifiers | Keep unknown `Children` distinct from zero and fit imputation on training rows. Keep `Country`, `Agent` and `Company` inactive. Treat `Agent` and `Company` `NULL` as not applicable in the review. | Zeina, Michael and task owners for any feature changes |
+| Duplicates and the split | Preserve source rows and frozen assignments. Reuse duplicate groups for supervised folds. Report approved exclusions within the existing subsets and retain source row IDs. | Zeina, Michael, Paula, Youssef |
+| Clustering population | Keep the outcome-stratified M1 reference. Agree on an outcome-independent population and document sampling before M2 optimization. | Zeina, Aya, Michael |
+| Application inputs and week numbering | Use the shared validator and fitted artifact. Keep `Children` optional and supply the H2 week. Confirm the PMS convention and year boundaries before deriving it. | Zeina, Makarious, Michael, Paula and Youssef |
+
+Record each decision, reviewer, approval date and supporting evidence here.
+Include any affected policy or split version and required reruns.

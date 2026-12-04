@@ -10,6 +10,7 @@ The integrated progress report is maintained separately in
 | --- | --- | --- |
 | `eda_notes.md` | Zeina | Data understanding, summaries and EDA figures |
 | `data_review.md` | Zeina | Unusual records, duplicate evidence and interpretation |
+| [`data_review_m2.md`](data_review_m2.md) | Zeina | Training population, booking-time features and demo notes |
 | `member1_integration.md` | Zeina, with integration updates | Source identity and data-interface compatibility |
 | `decisions.md` | Shared policy maintained through integration | Starting assumptions and rules for experiment changes |
 | `leakage_audit_m1.md` | Michael, with task-owner contributions | Leakage risks and mitigations across all three tasks |
