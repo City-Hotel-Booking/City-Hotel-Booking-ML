@@ -151,3 +151,25 @@ The H2 checksum matches the frozen split. The validator and demo use
 
 Record each decision, reviewer, approval date and supporting evidence here.
 Include any affected policy or split version and required reruns.
+
+## Member 2 shared development implementation on 4 December 2026
+
+Michael implements technical defaults in `config.yaml:evaluation` and
+`development_protocol_m2.md`: protocol `m2-group-cv-v1`, five training-only
+group folds, seed 42, regression MAE scoring and positive-class classification
+F1, serial bounded searches, fold-fitted original/PCA/LDA pipelines and
+training-only final-fit default. These are explicit defaults for owner
+review/adoption; no other member's scientific approval is invented here.
+
+The existing source, outer membership, feature policy and all-finite-ADR
+population are retained. New duplicate IDs reuse the frozen raw-token hash
+rule, including its documented limitations. No disputed input, clipping,
+resampling, threshold optimization, model-family winner or clustering
+population change is introduced. All scientific proposals in the data-quality
+table above remain pending until actual reviewers/date/evidence are recorded.
+
+Paula and Youssef own model/search spaces and representation comparisons.
+Their later final-selection freeze must identify the final-fit protocol,
+feature/population settings and classifier threshold before test evaluation.
+Aya's M2 population choice remains to be coordinated; the outcome-stratified
+M1 reference and reserved supervised test membership remain unchanged.

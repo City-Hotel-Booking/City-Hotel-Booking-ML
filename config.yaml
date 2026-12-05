@@ -51,6 +51,16 @@ baselines:
   classification: null
   clustering: null
 
+# Member 2 development protocol. Task owners supply their own model/search spaces.
+evaluation:
+  protocol_version: m2-group-cv-v1
+  n_splits: 5
+  seed: 42
+  regression_scoring: neg_mean_absolute_error
+  classification_scoring: f1
+  search_n_jobs: 1
+  final_fit: train_only
+
 paths:
   artifacts: artifacts
   data_outputs: outputs/data

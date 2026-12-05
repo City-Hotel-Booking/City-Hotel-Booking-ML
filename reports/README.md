@@ -15,6 +15,9 @@ The integrated progress report is maintained separately in
 | `decisions.md` | Shared policy maintained through integration | Starting assumptions and rules for experiment changes |
 | `leakage_audit_m1.md` | Michael, with task-owner contributions | Leakage risks and mitigations across all three tasks |
 | `handoff_member2.md` | Michael, with integration updates | Shared preparation interfaces and model deliverables |
+| [`development_protocol_m2.md`](development_protocol_m2.md) | Michael | Common group-aware folds, scoring, search and final-fit contract |
+| [`leakage_audit_m2.md`](leakage_audit_m2.md) | Michael, extended with owner evidence | Controls and remaining limitations through the M2 workflow |
+| [`handoff_member2_m2.md`](handoff_member2_m2.md) | Michael | Implemented shared support, verification receipts and owner handoff |
 | `regression_m1.md` | Paula | Regression experiment and interpretation |
 | `classification_m1.md` | Youssef | Classification experiment and interpretation |
 | `clustering_m1.md` | Aya | Clustering experiment and interpretation |

@@ -25,12 +25,14 @@ REQUIRED_FIELDS = {
 VALID_TASKS = {"regression", "classification", "clustering"}
 
 
-def save_result(result: dict, path: Path) -> None:
+def save_result(result: dict, path: Path, *, overwrite: bool = True) -> None:
     """Validate and save an experiment record.
 
     Use ordinary Python values in the record. Unavailable metrics should
     be None, with explanations in an optional metric_notes dictionary.
     Additional task-specific fields are preserved.
+    Set overwrite=False for new M2 run records; exclusive creation preserves
+    previous evidence even if another process creates the path meanwhile.
     """
     if not isinstance(result, dict):
         raise ValueError("The result must be a dictionary.")
@@ -74,4 +76,5 @@ def save_result(result: dict, path: Path) -> None:
 
     destination = Path(path)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(text + "\n", encoding="utf-8")
+    with destination.open("w" if overwrite else "x", encoding="utf-8") as stream:
+        stream.write(text + "\n")

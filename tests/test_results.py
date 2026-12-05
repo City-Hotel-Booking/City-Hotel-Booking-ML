@@ -36,6 +36,16 @@ def test_saves_record_and_creates_output_directory(tmp_path, result):
     assert saved == result
 
 
+def test_exclusive_result_creation_preserves_existing_evidence(tmp_path, result):
+    path = tmp_path / "run.json"
+    save_result(result, path, overwrite=False)
+    original = path.read_bytes()
+    result["metrics"]["MAE"] = 9
+    with pytest.raises(FileExistsError):
+        save_result(result, path, overwrite=False)
+    assert path.read_bytes() == original
+
+
 def test_missing_field_is_rejected(tmp_path, result):
     del result["data_checksum"]
     path = tmp_path / "metrics.json"
