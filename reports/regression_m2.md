@@ -2,11 +2,11 @@
 
 ## Outcome
 
-The selected model is **forest_tuned**. On 11,899 reserved bookings, it achieved MAE **11.5966**, RMSE **19.1787**, and R² **0.7952**. The mean absolute error is in the same units as recorded ADR. No test rows entered the search, model choice, preprocessing fit or final fit. The exact training-only refit used for validation was frozen before this test. The task owner confirmed team approval for this final test and explicitly approved using this PC's environment on 5 December 2026.
+The selected model is **forest_tuned**. On 11,899 reserved bookings, it achieved MAE **11.5966**, RMSE **19.1787**, and R² **0.7952**. The mean absolute error is in the same units as recorded ADR. No test rows entered the search, model choice, preprocessing fit or final fit. The exact training-only refit used for validation was frozen before this test. On 5 December 2026, the regression task requester (PaulaAdelDev) answered “Team approved final test” when asked about the training-only protocol, then “Approve final test on this PC” when asked about the local environment. Those replies are the supporting record for the historical run. Independent approval by a named team reviewer or instructor has not been verified. The reserved test was evaluated once; this review used development data only.
 
 ## Development comparison
 
-All 55,532 eligible training rows used Michael's same five group-preserving folds. Every searched candidate fitted preprocessing inside each fold. Each family had one fixed configuration and an exhaustive two-configuration search. A separate fixed linear model used 95%-variance PCA. The searches selected parameters by lowest mean training-fold MAE. The seven refitted candidates were then compared once by lowest frozen validation MAE on 11,899 bookings. Ties used declaration order.
+All 55,532 eligible training rows used Michael's same five group-preserving folds. Every searched candidate fitted preprocessing inside each fold. Each family had one fixed configuration and a limited grid search evaluating two configurations. A separate fixed linear model used 95%-variance PCA. The searches selected parameters by lowest mean training-fold MAE. The seven refitted candidates were then compared once by lowest frozen validation MAE on 11,899 bookings. Ties used declaration order.
 
 | Candidate | Selected search setting | CV MAE | Validation MAE | Validation RMSE | Validation R² | Training refit seconds |
 |---|---|---:|---:|---:|---:|---:|
@@ -26,18 +26,19 @@ The validation booking at source row 8455 recorded ADR 5,400.00. The selected mo
 
 ## Integration and reproduction
 
-Use the shared base commit `c898a576f3c927c65a116241b9266d512fe1a780` (Michael's PR #13, based on merged main `12402d9`). The branch contains Paula's implementation and evidence. The project ZIP is a regression-only overlay for that revision. Keep H2.csv at `data/H2.csv`. Install the repository's `requirements-dev.txt`. Source and outer split identity are checked by the shared loader. The run's fold fingerprint was `369f17b95f14d79a131b8924f54bad26a67e1ba565179fe5e6271839344f71a4`. Every fitted-model JSON uses the shared result schema.
+PaulaAdelDev owns the regression handoff and published PR #14. The initial implementation was prepared with AI assistance. The original commit metadata is retained. Michael supplied the shared folds, search and pipelines; Zeina supplied the booking validator.
 
-The requested reference environment is Python 3.13.6, NumPy 2.5.4 and SciPy 1.18.1. This approved run used Python 3.11.9, NumPy 2.4.6 and SciPy 1.17.1. The other direct pins matched, including scikit-learn 1.9.1. Test evidence: 224 passed and two subtests passed. Exact numerical and timing reproduction under the reference environment has not been verified. Source modules were assembled from the shared revision in a working directory without a Git HEAD, so the raw run records leave that field null.
+The first implementation and inference source are archived at `a42372634391dfa012e0438773fe0a4c27ff4f6f`, built on Michael's `c898a576`. The historical JSON records capture the original runtime and have null code revisions because the original run directory had no Git HEAD. The review integrated merged main `97fd545cd382fd1c0c8e9a2e92189e1f821da6c9` without changing the feature policy, outer split, preprocessing or model source.
 
-From the project root:
+The development reproduction ran at `ce4b7bbdcde4f651a41a1b07d214144467cb2e7f` in a clean working tree. All seven candidates reproduced their development metrics and selected parameters. The winner remained `forest_tuned`. The [reproduction receipt](../outputs/regression_m2/development_reproduction.json) records the measured environment, exact command, timings, comparison tolerance and fold fingerprint. Dependency checks passed, as did 224 tests and two subtests. The historical final-test scores above were carried forward unchanged.
+
+For regeneration, use the recorded runtime, the shared dependency files and the unchanged H2 source at `data/H2.csv`. From the repository root, provide a new output directory outside the checkout:
 
 ```powershell
-python -m pytest -q -p no:cacheprovider
-python -m src.regression.milestone2 develop --output outputs/regression_m2_reproduction
+python -B -m src.regression.milestone2 develop --output ../regression-development-rerun
 ```
 
-The development command requires a fresh destination. To reproduce the already authorized final evaluation for the same frozen model, the corresponding command is `python -m src.regression.milestone2 final --output outputs/regression_m2_reproduction`. Existing final evidence is protected from overwriting. Do not use test results to select a different model.
+The development command writes a complete fitted pipeline, examples and a new freeze record. The trusted demo file has SHA-256 `555945ea89201c041538dd5eb7222e37cfba2d7d2b2639491557f96143933193`. It was checked by loading it through `load_regression()` in two fresh processes. Each process reproduced all three stored examples without training. The exact runtime used for that check is in the receipt.
 
 For the application, put the separately supplied `regression.joblib` beside `freeze.json` in `outputs/regression_m2/`. Keep the binary outside Git and the course submission ZIP. The frozen metadata contains the SHA-256 digest, ordered input fields and three validated example bookings with predictions. Load the trusted model once on startup:
 

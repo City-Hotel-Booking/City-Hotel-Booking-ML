@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-05",
+  "revision": "ce4b7bbdcde4f651a41a1b07d214144467cb2e7f",
+  "working_tree_dirty": false,
+  "merged_main": "97fd545cd382fd1c0c8e9a2e92189e1f821da6c9",
+  "command": "& 'D:\\Fall2026\\Machine Learning\\Project\\City-Hotel-Booking-ML\\.venv\\Scripts\\python.exe' -B -m src.regression.milestone2 develop --output ../work/pr14-development-verified",
+  "working_directory": "repository root",
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "pandas": "3.1.0",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "PyYAML": "6.0.3",
+    "seaborn": "0.13.2",
+    "threadpoolctl": "3.7.0",
+    "pytest": "9.2.0"
+  },
+  "fold_fingerprint": "369f17b95f14d79a131b8924f54bad26a67e1ba565179fe5e6271839344f71a4",
+  "comparison": "Checked every fold score and validation metric against the original records with relative and absolute tolerance 1e-9. Selected parameters, source checksum, fold fingerprint and ordered features matched exactly.",
+  "candidates": [
+    {
+      "candidate": "linear_baseline",
+      "cv_mae": 17.547607456656813,
+      "validation_metrics": {
+        "mae": 18.199150576117923,
+        "rmse": 54.98499826165998,
+        "r2": 0.268895364397829,
+        "rows": 11899,
+        "negative_predictions": 58,
+        "worst_row": 8455,
+        "worst_actual": 5400.0,
+        "worst_prediction": 75.35055756941074
+      },
+      "search_settings": {},
+      "refit_seconds": 0.7031404972076416,
+      "search_seconds": 4.328367600002821
+    },
+    {
+      "candidate": "linear_tuned",
+      "cv_mae": 17.547178388932554,
+      "validation_metrics": {
+        "mae": 18.20119973703599,
+        "rmse": 54.986159620756624,
+        "r2": 0.2688644801925798,
+        "rows": 11899,
+        "negative_predictions": 58,
+        "worst_row": 8455,
+        "worst_actual": 5400.0,
+        "worst_prediction": 75.35055756941011
+      },
+      "search_settings": {
+        "model__fit_intercept": false
+      },
+      "refit_seconds": 0.7009034156799316,
+      "search_seconds": 8.072998700001335
+    },
+    {
+      "candidate": "forest_baseline",
+      "cv_mae": 11.360553130770196,
+      "validation_metrics": {
+        "mae": 12.386879616453422,
+        "rmse": 52.65628864244234,
+        "r2": 0.3295110922950605,
+        "rows": 11899,
+        "negative_predictions": 0,
+        "worst_row": 8455,
+        "worst_actual": 5400.0,
+        "worst_prediction": 80.98365483735442
+      },
+      "search_settings": {},
+      "refit_seconds": 4.1796650886535645,
+      "search_seconds": 24.025490699998045
+    },
+    {
+      "candidate": "forest_tuned",
+      "cv_mae": 10.997608982641022,
+      "validation_metrics": {
+        "mae": 12.059592172976775,
+        "rmse": 52.56523442974367,
+        "r2": 0.3318279306471501,
+        "rows": 11899,
+        "negative_predictions": 0,
+        "worst_row": 8455,
+        "worst_actual": 5400.0,
+        "worst_prediction": 79.08596583206585
+      },
+      "search_settings": {
+        "model__min_samples_leaf": 2
+      },
+      "refit_seconds": 5.550565004348755,
+      "search_seconds": 41.09688230000029
+    },
+    {
+      "candidate": "boost_baseline",
+      "cv_mae": 13.593206641512145,
+      "validation_metrics": {
+        "mae": 15.00253196948691,
+        "rmse": 53.751637237222056,
+        "r2": 0.301326131203836,
+        "rows": 11899,
+        "negative_predictions": 35,
+        "worst_row": 8455,
+        "worst_actual": 5400.0,
+        "worst_prediction": 76.2516194874892
+      },
+      "search_settings": {},
+      "refit_seconds": 2.5601296424865723,
+      "search_seconds": 14.37251599999945
+    },
+    {
+      "candidate": "boost_tuned",
+      "cv_mae": 12.763143777210251,
+      "validation_metrics": {
+        "mae": 14.277272010110252,
+        "rmse": 53.46846323775868,
+        "r2": 0.3086682378897663,
+        "rows": 11899,
+        "negative_predictions": 40,
+        "worst_row": 8455,
+        "worst_actual": 5400.0,
+        "worst_prediction": 78.09312207309779
+      },
+      "search_settings": {
+        "model__max_leaf_nodes": 63
+      },
+      "refit_seconds": 3.317758083343506,
+      "search_seconds": 27.34061649999785
+    },
+    {
+      "candidate": "linear_pca",
+      "cv_mae": 20.944130687428633,
+      "validation_metrics": {
+        "mae": 23.459589488211208,
+        "rmse": 58.09177764777816,
+        "r2": 0.1839431041255063,
+        "rows": 11899,
+        "negative_predictions": 0,
+        "worst_row": 8455,
+        "worst_actual": 5400.0,
+        "worst_prediction": 84.01566742302354
+      },
+      "search_settings": {},
+      "refit_seconds": 0.8732755184173584,
+      "search_seconds": 5.435307899999316
+    }
+  ],
+  "selected_candidate": "forest_tuned",
+  "final_test_executed": false,
+  "inference": {
+    "artifact_sha256": "555945ea89201c041538dd5eb7222e37cfba2d7d2b2639491557f96143933193",
+    "source_revision": "a42372634391dfa012e0438773fe0a4c27ff4f6f",
+    "fresh_processes": 2,
+    "verified_examples_per_process": 3,
+    "absolute_tolerance": 1e-09
+  },
+  "checks": {
+    "pip_check": "No broken requirements found.",
+    "pytest": "224 passed, 2 subtests passed"
+  }
+}
