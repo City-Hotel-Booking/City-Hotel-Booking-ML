@@ -1,0 +1,158 @@
+{
+  "task": "regression",
+  "model": "RandomForestRegressor",
+  "parameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "criterion": "squared_error",
+    "max_depth": null,
+    "max_features": 0.7,
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 5,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 40,
+    "n_jobs": null,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "data_checksum": "6796f5b9b2b9e7281662b29730fc2880f8e614107d0d14d09be2ede1a6e605a4",
+  "feature_policy_version": "m1-draft-1",
+  "split_version": "m1-group-stratified-v1",
+  "evaluation_subset": "validation",
+  "seed": 42,
+  "metrics": {
+    "mae": 12.386879616453422,
+    "rmse": 52.65628864244234,
+    "r2": 0.3295110922950605,
+    "rows": 11899,
+    "negative_predictions": 0,
+    "worst_row": 8455,
+    "worst_actual": 5400.0,
+    "worst_prediction": 80.98365483735442
+  },
+  "train_seconds": 5.0973381996154785,
+  "search_seconds": 26.656617100001313,
+  "timing_notes": {
+    "train_seconds": "Best full-training pipeline refit only",
+    "search_seconds": "CV candidate evaluation plus best training refit"
+  },
+  "command": "python -m src.regression.milestone2 develop",
+  "figure_paths": [],
+  "stage": "baseline",
+  "test_set_evaluated": false,
+  "validation_set_evaluated": true,
+  "selection_complete": false,
+  "features": [
+    "LeadTime",
+    "ArrivalDateYear",
+    "ArrivalDateMonth",
+    "ArrivalDateWeekNumber",
+    "ArrivalDateDayOfMonth",
+    "Adults",
+    "Children",
+    "Babies",
+    "Meal",
+    "MarketSegment",
+    "DistributionChannel",
+    "IsRepeatedGuest",
+    "PreviousCancellations",
+    "PreviousBookingsNotCanceled",
+    "ReservedRoomType",
+    "CustomerType"
+  ],
+  "model_family": "tree",
+  "preprocessing": {
+    "numeric_imputation": "median",
+    "numeric_scaling": "standard",
+    "categorical_imputation": "constant_missing",
+    "categorical_encoding": "one_hot",
+    "unknown_categories": "ignore",
+    "high_cardinality_encoding": "one_hot_rare",
+    "high_cardinality_min_frequency": 20,
+    "skewed_numeric_features": [
+      "LeadTime"
+    ]
+  },
+  "population": {
+    "task": "regression",
+    "data_checksum": "6796f5b9b2b9e7281662b29730fc2880f8e614107d0d14d09be2ede1a6e605a4",
+    "split_version": "m1-group-stratified-v1",
+    "feature_policy_version": "m1-draft-1",
+    "evaluation_pool": "train",
+    "source_training_rows": 55532,
+    "eligible_training_rows": 55532,
+    "excluded_nonfinite_adr": 0,
+    "population": "all_bookings_with_finite_adr",
+    "scientific_status": "provisional snapshot features; see reports/decisions.md",
+    "grouping": "SHA-256 of all 31 source fields after trim/NULL normalization"
+  },
+  "protocol": {
+    "protocol_version": "m2-group-cv-v1",
+    "n_splits": 5,
+    "seed": 42,
+    "regression_scoring": "neg_mean_absolute_error",
+    "classification_scoring": "f1",
+    "search_n_jobs": 1,
+    "final_fit": "train_only"
+  },
+  "fold_fingerprint": "369f17b95f14d79a131b8924f54bad26a67e1ba565179fe5e6271839344f71a4",
+  "fold_strategy": "GroupKFold",
+  "scoring": "neg_mean_absolute_error",
+  "score_direction": "higher search score is better; negate neg_* errors for reporting",
+  "search_type": "grid",
+  "search_space": {},
+  "candidate_count": 1,
+  "cv_fit_count": 5,
+  "best_parameters": {},
+  "trials": [
+    {
+      "parameters": {},
+      "mean_cv_score": -11.360553130770196,
+      "std_cv_score": 0.2815374999155229,
+      "fold_scores": [
+        -11.9132262432112,
+        -11.135585607316967,
+        -11.305788928891037,
+        -11.221711228277393,
+        -11.226453646154383
+      ],
+      "mean_fit_seconds": 4.096466302871704,
+      "mean_score_seconds": 0.2083411693572998,
+      "rank": 1
+    }
+  ],
+  "representation": {
+    "representation": "original",
+    "prepared_features": 50
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "pandas": "3.1.0",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "PyYAML": "6.0.3",
+    "seaborn": "0.13.2",
+    "threadpoolctl": "3.7.0",
+    "pytest": "9.2.0"
+  },
+  "code": {
+    "revision": null,
+    "working_tree_dirty": null
+  },
+  "classification_decision": null,
+  "limitations": [
+    "CV scores selected the best parameters and are development estimates, not unbiased final performance.",
+    "Scientific feature timing/population approvals remain recorded separately in reports/decisions.md.",
+    "No final candidate/threshold selection or final supervised test evaluation is performed by this utility."
+  ],
+  "selection_rule": "Minimum frozen validation MAE across declared rows; ties use declaration order."
+}
