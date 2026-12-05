@@ -1,0 +1,90 @@
+{
+  "candidate": "forest_tuned",
+  "selection_rule": "Minimum frozen validation MAE across declared rows; ties use declaration order.",
+  "fit_pool": "train",
+  "features": [
+    "LeadTime",
+    "ArrivalDateYear",
+    "ArrivalDateMonth",
+    "ArrivalDateWeekNumber",
+    "ArrivalDateDayOfMonth",
+    "Adults",
+    "Children",
+    "Babies",
+    "Meal",
+    "MarketSegment",
+    "DistributionChannel",
+    "IsRepeatedGuest",
+    "PreviousCancellations",
+    "PreviousBookingsNotCanceled",
+    "ReservedRoomType",
+    "CustomerType"
+  ],
+  "artifact_sha256": "555945ea89201c041538dd5eb7222e37cfba2d7d2b2639491557f96143933193",
+  "examples": [
+    {
+      "booking": {
+        "LeadTime": 88,
+        "ArrivalDateYear": 2015,
+        "ArrivalDateMonth": "July",
+        "ArrivalDateWeekNumber": 27,
+        "ArrivalDateDayOfMonth": 1,
+        "Adults": 2,
+        "Children": 0,
+        "Babies": 0,
+        "Meal": "BB",
+        "MarketSegment": "Online TA",
+        "DistributionChannel": "TA/TO",
+        "IsRepeatedGuest": 0,
+        "PreviousCancellations": 0,
+        "PreviousBookingsNotCanceled": 0,
+        "ReservedRoomType": "A",
+        "CustomerType": "Transient"
+      },
+      "predicted_adr": 67.57340833333333
+    },
+    {
+      "booking": {
+        "LeadTime": 65,
+        "ArrivalDateYear": 2015,
+        "ArrivalDateMonth": "July",
+        "ArrivalDateWeekNumber": 27,
+        "ArrivalDateDayOfMonth": 1,
+        "Adults": 1,
+        "Children": 0,
+        "Babies": 0,
+        "Meal": "BB",
+        "MarketSegment": "Online TA",
+        "DistributionChannel": "TA/TO",
+        "IsRepeatedGuest": 0,
+        "PreviousCancellations": 0,
+        "PreviousBookingsNotCanceled": 0,
+        "ReservedRoomType": "A",
+        "CustomerType": "Transient"
+      },
+      "predicted_adr": 69.15840476190476
+    },
+    {
+      "booking": {
+        "LeadTime": 92,
+        "ArrivalDateYear": 2015,
+        "ArrivalDateMonth": "July",
+        "ArrivalDateWeekNumber": 27,
+        "ArrivalDateDayOfMonth": 1,
+        "Adults": 2,
+        "Children": 0,
+        "Babies": 0,
+        "Meal": "BB",
+        "MarketSegment": "Online TA",
+        "DistributionChannel": "TA/TO",
+        "IsRepeatedGuest": 0,
+        "PreviousCancellations": 0,
+        "PreviousBookingsNotCanceled": 0,
+        "ReservedRoomType": "A",
+        "CustomerType": "Transient"
+      },
+      "predicted_adr": 68.12532499999999
+    }
+  ],
+  "validation_record_sha256": "01af5d40d69aec7df9af9a1527f7bd4c84d546c1efb23f66c68c66a01a47bd48"
+}
