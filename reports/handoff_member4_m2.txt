@@ -1,0 +1,115 @@
+Youssef Gerges — Classification M2 owner handoff
+Status: owner experiments, final evaluation and local inference deliverables completed.
+Project-wide application integration, independent PR review and merge remain team responsibilities.
+
+Requirement-to-evidence checklist (Youssef section, MILESTONE_2_TEAM_HANDOFF.md)
+1. Preserve M1 and compare at least three baseline/tuned classifier families: COMPLETE.
+   src/classification/baseline.py, milestone2.py; reports/classification_m1.md; eight M2 comparison rows.
+   Logistic Regression (6 tuned settings), Random Forest (8), HistGradientBoosting (8), plus 3 baselines and PCA/LDA.
+2. Class-aware metrics, CV, timing, confusion and ranking evidence, final performance: COMPLETE.
+   *_cv.json, *_validation.json, comparison.csv, threshold_comparison.csv, ROC/PR figures, final_test.json.
+   AP is average precision, not trapezoidal PR-AUC. Timing fields separate full-training refit and CV search.
+3. Primary metric and low-recall investigation: COMPLETE.
+   CV uses mean fold positive-class F1; validation selects candidate/threshold by maximum F1.
+   class_weight and 17 declared thresholds explored on development data; no resampling.
+4. Original/PCA/LDA comparison with consistent folds: COMPLETE.
+   logistic_baseline, logistic_pca, logistic_lda retain the same original logistic settings and preceding linear preprocessing.
+   Shared fold fingerprint is identical for all eight comparison rows.
+   PCA retains 21 of 50 prepared dimensions with cumulative variance 0.955044 on the full-training refit.
+   Binary LDA uses one discriminant component; fold-specific widths can differ.
+5. Freeze before final evaluation and save full pipeline/threshold/classes: COMPLETE.
+   Frozen forest_tuned; original prepared inputs; threshold=0.20; classes=[0,1]; positive_class=1; fit=train only.
+   freeze.json and classification.joblib existed before final evaluation and remained unchanged.
+6. Supply prediction/probability integration and save/load consistency evidence: COMPLETE.
+   load_classification and predict_booking in src/classification/milestone2.py; tests/test_classification_milestone2.py.
+   inference_examples.json contains three validation-booking predictions; inference_handoff_checks.json adds actual demo/invalid-input checks.
+
+Final held-out test
+{
+  "rows": 11899,
+  "threshold": 0.2,
+  "metrics": {
+    "accuracy": 0.6126565257584671,
+    "precision": 0.5210352162609312,
+    "recall": 0.8880161127895266,
+    "f1": 0.6567364266031132,
+    "roc_auc": 0.7237144145156854,
+    "average_precision": 0.6296910483179552
+  },
+  "confusion_matrix": [
+    [
+      2881,
+      4053
+    ],
+    [
+      556,
+      4409
+    ]
+  ]
+}
+Confusion matrix rows are true [0,1], columns predicted [0,1].
+Only the previously frozen classifier was evaluated. No test-driven tuning/refit or additional candidate selection was performed.
+
+Application integration contract for Makarious
+Run from repository root under the pinned environment. Resolve model_dir relative to the project, not the current UI working directory.
+from pathlib import Path
+import json
+from src.settings import load_config
+from src.classification.milestone2 import load_classification, predict_booking, checksum
+from src.data.booking_input import BookingInputError
+root = Path.cwd()
+model_dir = root / 'outputs/classification_m2_youssef_20261206'
+config = load_config(root / 'config.yaml')
+pipeline, freeze = load_classification(model_dir)
+if checksum(root / 'config.yaml') != freeze['config_sha256']: raise ValueError('Frozen config changed')
+booking = json.loads((root / 'docs/examples/booking.json').read_text())
+result = predict_booking(pipeline, booking, config, freeze['threshold'])
+print(json.dumps(result))
+Load once on application startup; reuse the fitted pipeline. Loading does not train anything.
+Always use the frozen threshold for decisions; pipeline.predict uses a different default decision rule.
+Output keys: is_canceled (0/1), cancellation_probability (0..1), decision_threshold (0.20).
+predict_booking uses the shared booking validator and finds the positive probability column by pipeline.classes_, not a hard-coded index.
+Catch BookingInputError and display field_errors to the user; do not silently repair impossible/extra fields.
+Only Children is optional and may be missing; known zero remains zero. Unseen nonempty categories use the fitted encoder.
+Required input names/order (validator handles reordered dictionaries):
+[
+  "LeadTime",
+  "ArrivalDateYear",
+  "ArrivalDateMonth",
+  "ArrivalDateWeekNumber",
+  "ArrivalDateDayOfMonth",
+  "Adults",
+  "Children",
+  "Babies",
+  "Meal",
+  "MarketSegment",
+  "DistributionChannel",
+  "IsRepeatedGuest",
+  "PreviousCancellations",
+  "PreviousBookingsNotCanceled",
+  "ReservedRoomType",
+  "CustomerType"
+]
+Missing model/config or changed frozen artifact/evidence must be surfaced as unavailable prediction; do not retrain implicitly.
+Model/config compatibility remains tied to the pinned requirements and feature-policy version m1-draft-1.
+
+Local artifact and regeneration
+Trusted local path: outputs/classification_m2_youssef_20261206/classification.joblib.
+Model SHA-256: 7233b726e8f4836db24be27d1810fc1d329a486f5cb1c0dcddb649c35905d73e
+Git excludes fitted artifacts by team policy. Copy the model together with freeze.json and forest_tuned_validation.json for local inference.
+For a new scientific development run use a new output folder:
+.\.venv\Scripts\python.exe -B -m src.classification.milestone2 develop --output outputs/classification_m2_NEW
+Do not overwrite the completed run, rerun final scoring to select models, or silently substitute a newly trained artifact for the frozen one.
+
+Verification
+Focused classification + booking-input suite: 57 passed in 1.37 seconds.
+Full project suite: 232 passed and 2 subtests passed in 18.07 seconds.
+Model/threshold and validation evidence checksums unchanged after final evaluation.
+Unrelated regression outputs and split files retain their original bytes.
+
+Remaining limitations and team boundary
+H2 is a later snapshot and initial-booking field timing remains provisional. Final evaluation does not approve unresolved scientific assumptions.
+A group-random held-out test is not a future-year/season drift test; exact duplicate groups cannot identify all related real bookings.
+The default-threshold CV/validation gap and differing group compositions remain disclosed in the report.
+Independent review/merge, integrated application wiring, consolidated team report and LMS release are not asserted complete by this owner handoff.
+Existing team attribution is retained; this checklist does not transfer shared utilities to Youssef.

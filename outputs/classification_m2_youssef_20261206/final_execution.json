@@ -1,0 +1,37 @@
+{
+  "contribution_owner": "Youssef Gerges",
+  "approval": "Explicit owner approval in the current chat on 7 December 2026",
+  "command": ".\\.venv\\Scripts\\python.exe -B -m src.classification.milestone2 final --approved-final --output outputs/classification_m2_youssef_20261206",
+  "evaluation_code_revision": "3f955048b6e8f19cc2d898f960a898acf363a197",
+  "final_record_written_at": "2026-12-07T00:12:55.187770+02:00",
+  "provenance_recorded_at": "2026-12-07T00:16:46.553540+02:00",
+  "final_result_sha256": "c99027ec5203b9a314bdc6576fd8cbbdea2284be709e4db06f2dd4b99ce3a64e",
+  "artifact_sha256": "7233b726e8f4836db24be27d1810fc1d329a486f5cb1c0dcddb649c35905d73e",
+  "checksum_scheme": "sha256; JSON/YAML/CSV normalize CRLF to LF",
+  "evaluated_candidates": [
+    "forest_tuned"
+  ],
+  "decision_threshold": 0.2,
+  "fit_pool": "train",
+  "final_row_count": 11899,
+  "model_retrained": false,
+  "test_used_for_selection": false,
+  "evaluation_environment": {
+    "python": "3.13.6",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "PyYAML": "6.0.3",
+    "seaborn": "0.13.2",
+    "threadpoolctl": "3.7.0",
+    "pytest": "9.2.0"
+  },
+  "notes": [
+    "final_test.json retains training-search provenance and selected_threshold validation evidence from its parent record.",
+    "Its top-level metrics and confusion_matrix are final test results at the frozen decision_threshold.",
+    "No final test probabilities were recomputed to create this handoff; its confusion figure uses the saved matrix."
+  ]
+}

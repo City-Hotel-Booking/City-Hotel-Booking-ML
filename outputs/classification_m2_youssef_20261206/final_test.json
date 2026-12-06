@@ -1,0 +1,396 @@
+{
+  "task": "classification",
+  "model": "RandomForestClassifier",
+  "parameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced",
+    "criterion": "gini",
+    "max_depth": null,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 5,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 100,
+    "n_jobs": 1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "data_checksum": "6796f5b9b2b9e7281662b29730fc2880f8e614107d0d14d09be2ede1a6e605a4",
+  "feature_policy_version": "m1-draft-1",
+  "split_version": "m1-group-stratified-v1",
+  "evaluation_subset": "test",
+  "seed": 42,
+  "metrics": {
+    "accuracy": 0.6126565257584671,
+    "precision": 0.5210352162609312,
+    "recall": 0.8880161127895266,
+    "f1": 0.6567364266031132,
+    "roc_auc": 0.7237144145156854,
+    "average_precision": 0.6296910483179552
+  },
+  "train_seconds": 4.12752366065979,
+  "search_seconds": 185.42355659999885,
+  "timing_notes": {
+    "train_seconds": "Best full-training pipeline refit only",
+    "search_seconds": "CV candidate evaluation plus best training refit"
+  },
+  "command": "python -m src.classification.milestone2 final",
+  "figure_paths": [],
+  "stage": "final",
+  "test_set_evaluated": true,
+  "validation_set_evaluated": true,
+  "selection_complete": true,
+  "features": [
+    "LeadTime",
+    "ArrivalDateYear",
+    "ArrivalDateMonth",
+    "ArrivalDateWeekNumber",
+    "ArrivalDateDayOfMonth",
+    "Adults",
+    "Children",
+    "Babies",
+    "Meal",
+    "MarketSegment",
+    "DistributionChannel",
+    "IsRepeatedGuest",
+    "PreviousCancellations",
+    "PreviousBookingsNotCanceled",
+    "ReservedRoomType",
+    "CustomerType"
+  ],
+  "model_family": "tree",
+  "preprocessing": {
+    "numeric_imputation": "median",
+    "numeric_scaling": "standard",
+    "categorical_imputation": "constant_missing",
+    "categorical_encoding": "one_hot",
+    "unknown_categories": "ignore",
+    "high_cardinality_encoding": "one_hot_rare",
+    "high_cardinality_min_frequency": 20,
+    "skewed_numeric_features": [
+      "LeadTime"
+    ]
+  },
+  "population": {
+    "task": "classification",
+    "data_checksum": "6796f5b9b2b9e7281662b29730fc2880f8e614107d0d14d09be2ede1a6e605a4",
+    "split_version": "m1-group-stratified-v1",
+    "feature_policy_version": "m1-draft-1",
+    "evaluation_pool": "train",
+    "source_training_rows": 55532,
+    "eligible_training_rows": 55532,
+    "excluded_nonfinite_adr": 0,
+    "population": "all_valid_binary_training_labels",
+    "scientific_status": "provisional snapshot features; see reports/decisions.md",
+    "grouping": "SHA-256 of all 31 source fields after trim/NULL normalization"
+  },
+  "protocol": {
+    "protocol_version": "m2-group-cv-v1",
+    "n_splits": 5,
+    "seed": 42,
+    "regression_scoring": "neg_mean_absolute_error",
+    "classification_scoring": "f1",
+    "search_n_jobs": 1,
+    "final_fit": "train_only"
+  },
+  "fold_fingerprint": "dff3312f931837e6ed12f0ddb48b898e1cbe0d7552151e5be7aed5c7c7e0df33",
+  "fold_strategy": "StratifiedGroupKFold",
+  "scoring": "f1",
+  "score_direction": "higher search score is better; negate neg_* errors for reporting",
+  "search_type": "grid",
+  "search_space": {
+    "model__max_depth": [
+      12,
+      null
+    ],
+    "model__min_samples_leaf": [
+      1,
+      5
+    ],
+    "model__class_weight": [
+      null,
+      "balanced"
+    ]
+  },
+  "candidate_count": 8,
+  "cv_fit_count": 40,
+  "best_parameters": {
+    "model__class_weight": "balanced",
+    "model__max_depth": null,
+    "model__min_samples_leaf": 5
+  },
+  "trials": [
+    {
+      "parameters": {
+        "model__class_weight": null,
+        "model__max_depth": 12,
+        "model__min_samples_leaf": 1
+      },
+      "mean_cv_score": 0.7271254870785235,
+      "std_cv_score": 0.016097589937355813,
+      "fold_scores": [
+        0.7311289685153471,
+        0.743656136716727,
+        0.7178329571106095,
+        0.7422029214370311,
+        0.7008064516129032
+      ],
+      "mean_fit_seconds": 5.122950172424316,
+      "mean_score_seconds": 0.41556448936462403,
+      "rank": 5
+    },
+    {
+      "parameters": {
+        "model__class_weight": null,
+        "model__max_depth": 12,
+        "model__min_samples_leaf": 5
+      },
+      "mean_cv_score": 0.7249454245369824,
+      "std_cv_score": 0.01743555468668803,
+      "fold_scores": [
+        0.7189994678020224,
+        0.746722600943891,
+        0.7192261825891083,
+        0.7414133438610343,
+        0.6983655274888558
+      ],
+      "mean_fit_seconds": 4.315830993652344,
+      "mean_score_seconds": 0.308838939666748,
+      "rank": 6
+    },
+    {
+      "parameters": {
+        "model__class_weight": null,
+        "model__max_depth": null,
+        "model__min_samples_leaf": 1
+      },
+      "mean_cv_score": 0.7081253136179935,
+      "std_cv_score": 0.024244267052501857,
+      "fold_scores": [
+        0.6770140428677014,
+        0.7290605378509655,
+        0.7202330379900473,
+        0.7334678855514662,
+        0.6808510638297872
+      ],
+      "mean_fit_seconds": 5.474010181427002,
+      "mean_score_seconds": 0.37638015747070314,
+      "rank": 8
+    },
+    {
+      "parameters": {
+        "model__class_weight": null,
+        "model__max_depth": null,
+        "model__min_samples_leaf": 5
+      },
+      "mean_cv_score": 0.7304119839288727,
+      "std_cv_score": 0.01308203770312257,
+      "fold_scores": [
+        0.7297685972022486,
+        0.7481348083354772,
+        0.7267040271080412,
+        0.7385255493433883,
+        0.7089269376552084
+      ],
+      "mean_fit_seconds": 4.468530178070068,
+      "mean_score_seconds": 0.32529387474060056,
+      "rank": 4
+    },
+    {
+      "parameters": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 12,
+        "model__min_samples_leaf": 1
+      },
+      "mean_cv_score": 0.7365447970857755,
+      "std_cv_score": 0.01580153536601085,
+      "fold_scores": [
+        0.7306169370289948,
+        0.7590586477400074,
+        0.7242745749712387,
+        0.7509180701532228,
+        0.7178557555354137
+      ],
+      "mean_fit_seconds": 3.1436028480529785,
+      "mean_score_seconds": 0.23237414360046388,
+      "rank": 2
+    },
+    {
+      "parameters": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 12,
+        "model__min_samples_leaf": 5
+      },
+      "mean_cv_score": 0.7340186188616646,
+      "std_cv_score": 0.017167269517299532,
+      "fold_scores": [
+        0.7228731533367295,
+        0.756134201301953,
+        0.7326100829610721,
+        0.7493942099222038,
+        0.7090814467863649
+      ],
+      "mean_fit_seconds": 3.177730655670166,
+      "mean_score_seconds": 0.21243023872375488,
+      "rank": 3
+    },
+    {
+      "parameters": {
+        "model__class_weight": "balanced",
+        "model__max_depth": null,
+        "model__min_samples_leaf": 1
+      },
+      "mean_cv_score": 0.7107704152811936,
+      "std_cv_score": 0.020259219684686195,
+      "fold_scores": [
+        0.6789100948265514,
+        0.7333640340778264,
+        0.7097549255165786,
+        0.7312857643349293,
+        0.7005372576500818
+      ],
+      "mean_fit_seconds": 4.35164475440979,
+      "mean_score_seconds": 0.27826633453369143,
+      "rank": 7
+    },
+    {
+      "parameters": {
+        "model__class_weight": "balanced",
+        "model__max_depth": null,
+        "model__min_samples_leaf": 5
+      },
+      "mean_cv_score": 0.7383227574395234,
+      "std_cv_score": 0.013703854060614824,
+      "fold_scores": [
+        0.739587195649487,
+        0.7578403640388636,
+        0.7328699106256207,
+        0.744962294473977,
+        0.716354022409669
+      ],
+      "mean_fit_seconds": 3.7759557723999024,
+      "mean_score_seconds": 0.21031732559204103,
+      "rank": 1
+    }
+  ],
+  "representation": {
+    "representation": "original",
+    "prepared_features": 50
+  },
+  "environment": {
+    "python": "3.13.6",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "PyYAML": "6.0.3",
+    "seaborn": "0.13.2",
+    "threadpoolctl": "3.7.0",
+    "pytest": "9.2.0"
+  },
+  "code": {
+    "revision": "7e984fda6fbadf5e0dff86817b1b8184d8c5fa40",
+    "working_tree_dirty": true
+  },
+  "classification_decision": {
+    "method": "predict_proba >= decision_threshold",
+    "positive_class": 1,
+    "class_labels": [
+      0,
+      1
+    ],
+    "fixed_threshold": 0.5,
+    "threshold_selection_pool": "validation",
+    "decision_threshold": 0.2
+  },
+  "limitations": [
+    "H2 is a later snapshot; booking-entry timing remains provisional.",
+    "Group-random test does not measure future-period drift."
+  ],
+  "selection_rule": "Maximum validation F1 over declared candidates and thresholds; ties prefer threshold nearest 0.5, then declaration order, then lower threshold.",
+  "confusion_matrix": [
+    [
+      2881,
+      4053
+    ],
+    [
+      556,
+      4409
+    ]
+  ],
+  "metric_notes": {},
+  "decision_threshold": 0.2,
+  "positive_class": 1,
+  "selected_threshold": {
+    "metrics": {
+      "accuracy": 0.6113959156231616,
+      "precision": 0.5201799029470944,
+      "recall": 0.8851963746223565,
+      "f1": 0.6552855225883405,
+      "roc_auc": 0.7216468263131798,
+      "average_precision": 0.6320890234402319
+    },
+    "confusion_matrix": [
+      [
+        2880,
+        4054
+      ],
+      [
+        570,
+        4395
+      ]
+    ],
+    "metric_notes": {},
+    "decision_threshold": 0.2,
+    "positive_class": 1
+  },
+  "row_counts": {
+    "train": 55532,
+    "validation": 11899,
+    "test": 11899
+  },
+  "freeze": {
+    "candidate": "forest_tuned",
+    "selection_rule": "Maximum validation F1 over declared candidates and thresholds; ties prefer threshold nearest 0.5, then declaration order, then lower threshold.",
+    "fit_pool": "train",
+    "features": [
+      "LeadTime",
+      "ArrivalDateYear",
+      "ArrivalDateMonth",
+      "ArrivalDateWeekNumber",
+      "ArrivalDateDayOfMonth",
+      "Adults",
+      "Children",
+      "Babies",
+      "Meal",
+      "MarketSegment",
+      "DistributionChannel",
+      "IsRepeatedGuest",
+      "PreviousCancellations",
+      "PreviousBookingsNotCanceled",
+      "ReservedRoomType",
+      "CustomerType"
+    ],
+    "contribution_owner": "Youssef Gerges",
+    "threshold": 0.2,
+    "positive_class": 1,
+    "class_labels": [
+      0,
+      1
+    ],
+    "artifact_sha256": "7233b726e8f4836db24be27d1810fc1d329a486f5cb1c0dcddb649c35905d73e",
+    "validation_record_sha256": "236ab16124f274570bb47b428906a3e759ef1fb94bd2810ce6cd7a7137d878eb",
+    "config_sha256": "27204e2be74648275683316b852612376a2844c719ee9d8e155cc041734ccf33",
+    "manifest_sha256": "4b07b6932492ce04a0df57f9c2926d48040babafb80b983b01e5b0314a118873",
+    "checksum_scheme": "sha256; JSON/YAML/CSV normalize CRLF to LF"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "contribution_owner": "Youssef Gerges",
-  "base_revision": "7e984fda6fbadf5e0dff86817b1b8184d8c5fa40",
+  "base_revision": "3f955048b6e8f19cc2d898f960a898acf363a197",
   "source_files": {
     "src/classification/milestone2.py": "488c864435f4ce940a44ac3f4bda2dd125c593b6df6940df7a9b2aa7fe376bc0",
     "tests/test_classification_milestone2.py": "979d3f253a8aa5735d4f00447d062eea7f87dd7085be55dc49fc507a7ba8faa8"
@@ -29,7 +29,9 @@
     "outputs/regression_m2/linear_tuned_cv.json": true,
     "outputs/regression_m2/linear_tuned_validation.json": true
   },
-  "final_test_evaluated": false,
+  "final_test_evaluated": true,
+  "final_result_sha256": "c99027ec5203b9a314bdc6576fd8cbbdea2284be709e4db06f2dd4b99ce3a64e",
+  "checksum_scheme": "sha256; JSON/YAML/CSV normalize CRLF to LF",
   "shared_fold_fingerprint": "dff3312f931837e6ed12f0ddb48b898e1cbe0d7552151e5be7aed5c7c7e0df33",
   "development_duplicate_group_summary": {
     "train": {
@@ -46,7 +48,7 @@
     }
   },
   "focused_tests": "8 passed",
-  "full_tests": "232 passed, 2 subtests passed in 20.72s",
+  "full_tests": "232 passed, 2 subtests passed in 18.07s",
   "inference_examples_verified": 3,
   "smoke": "5 baseline/representation runs completed; no freeze or test evaluation",
   "candidate_configurations": 27,
