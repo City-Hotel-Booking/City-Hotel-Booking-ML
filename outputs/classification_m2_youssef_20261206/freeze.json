@@ -1,0 +1,35 @@
+{
+  "candidate": "forest_tuned",
+  "selection_rule": "Maximum validation F1 over declared candidates and thresholds; ties prefer threshold nearest 0.5, then declaration order, then lower threshold.",
+  "fit_pool": "train",
+  "features": [
+    "LeadTime",
+    "ArrivalDateYear",
+    "ArrivalDateMonth",
+    "ArrivalDateWeekNumber",
+    "ArrivalDateDayOfMonth",
+    "Adults",
+    "Children",
+    "Babies",
+    "Meal",
+    "MarketSegment",
+    "DistributionChannel",
+    "IsRepeatedGuest",
+    "PreviousCancellations",
+    "PreviousBookingsNotCanceled",
+    "ReservedRoomType",
+    "CustomerType"
+  ],
+  "contribution_owner": "Youssef Gerges",
+  "threshold": 0.2,
+  "positive_class": 1,
+  "class_labels": [
+    0,
+    1
+  ],
+  "artifact_sha256": "7233b726e8f4836db24be27d1810fc1d329a486f5cb1c0dcddb649c35905d73e",
+  "validation_record_sha256": "236ab16124f274570bb47b428906a3e759ef1fb94bd2810ce6cd7a7137d878eb",
+  "config_sha256": "27204e2be74648275683316b852612376a2844c719ee9d8e155cc041734ccf33",
+  "manifest_sha256": "4b07b6932492ce04a0df57f9c2926d48040babafb80b983b01e5b0314a118873",
+  "checksum_scheme": "sha256; JSON/YAML/CSV normalize CRLF to LF"
+}

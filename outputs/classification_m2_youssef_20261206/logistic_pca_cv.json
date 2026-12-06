@@ -1,0 +1,178 @@
+{
+  "task": "classification",
+  "model": "LogisticRegression",
+  "parameters": {
+    "C": 1.0,
+    "class_weight": null,
+    "dual": false,
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "l1_ratio": 0.0,
+    "max_iter": 2000,
+    "n_jobs": null,
+    "penalty": "deprecated",
+    "random_state": 42,
+    "solver": "lbfgs",
+    "tol": 0.0001,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "data_checksum": "6796f5b9b2b9e7281662b29730fc2880f8e614107d0d14d09be2ede1a6e605a4",
+  "feature_policy_version": "m1-draft-1",
+  "split_version": "m1-group-stratified-v1",
+  "evaluation_subset": "training_cross_validation",
+  "seed": 42,
+  "metrics": {
+    "primary_cv_score": 0.709930257749914
+  },
+  "train_seconds": 0.7468187808990479,
+  "search_seconds": 5.661835499980953,
+  "timing_notes": {
+    "train_seconds": "Best full-training pipeline refit only",
+    "search_seconds": "CV candidate evaluation plus best training refit"
+  },
+  "command": "python -m src.classification.milestone2 develop",
+  "figure_paths": [],
+  "stage": "baseline",
+  "test_set_evaluated": false,
+  "validation_set_evaluated": false,
+  "selection_complete": false,
+  "features": [
+    "LeadTime",
+    "ArrivalDateYear",
+    "ArrivalDateMonth",
+    "ArrivalDateWeekNumber",
+    "ArrivalDateDayOfMonth",
+    "Adults",
+    "Children",
+    "Babies",
+    "Meal",
+    "MarketSegment",
+    "DistributionChannel",
+    "IsRepeatedGuest",
+    "PreviousCancellations",
+    "PreviousBookingsNotCanceled",
+    "ReservedRoomType",
+    "CustomerType"
+  ],
+  "model_family": "linear",
+  "preprocessing": {
+    "numeric_imputation": "median",
+    "numeric_scaling": "standard",
+    "categorical_imputation": "constant_missing",
+    "categorical_encoding": "one_hot",
+    "unknown_categories": "ignore",
+    "high_cardinality_encoding": "one_hot_rare",
+    "high_cardinality_min_frequency": 20,
+    "skewed_numeric_features": [
+      "LeadTime"
+    ]
+  },
+  "population": {
+    "task": "classification",
+    "data_checksum": "6796f5b9b2b9e7281662b29730fc2880f8e614107d0d14d09be2ede1a6e605a4",
+    "split_version": "m1-group-stratified-v1",
+    "feature_policy_version": "m1-draft-1",
+    "evaluation_pool": "train",
+    "source_training_rows": 55532,
+    "eligible_training_rows": 55532,
+    "excluded_nonfinite_adr": 0,
+    "population": "all_valid_binary_training_labels",
+    "scientific_status": "provisional snapshot features; see reports/decisions.md",
+    "grouping": "SHA-256 of all 31 source fields after trim/NULL normalization"
+  },
+  "protocol": {
+    "protocol_version": "m2-group-cv-v1",
+    "n_splits": 5,
+    "seed": 42,
+    "regression_scoring": "neg_mean_absolute_error",
+    "classification_scoring": "f1",
+    "search_n_jobs": 1,
+    "final_fit": "train_only"
+  },
+  "fold_fingerprint": "dff3312f931837e6ed12f0ddb48b898e1cbe0d7552151e5be7aed5c7c7e0df33",
+  "fold_strategy": "StratifiedGroupKFold",
+  "scoring": "f1",
+  "score_direction": "higher search score is better; negate neg_* errors for reporting",
+  "search_type": "grid",
+  "search_space": {},
+  "candidate_count": 1,
+  "cv_fit_count": 5,
+  "best_parameters": {},
+  "trials": [
+    {
+      "parameters": {},
+      "mean_cv_score": 0.709930257749914,
+      "std_cv_score": 0.010545972616021297,
+      "fold_scores": [
+        0.7009438648782911,
+        0.7275836794527242,
+        0.7000870755069039,
+        0.7162676488643339,
+        0.7047690200473167
+      ],
+      "mean_fit_seconds": 0.8037889003753662,
+      "mean_score_seconds": 0.17299919128417968,
+      "rank": 1
+    }
+  ],
+  "representation": {
+    "representation": "pca",
+    "prepared_features": 50,
+    "components": 21,
+    "explained_variance_ratio": [
+      0.1450079239049689,
+      0.13141773890306263,
+      0.09531323506547036,
+      0.0828257402571349,
+      0.07775152106806041,
+      0.07596407844922246,
+      0.06900436421511376,
+      0.053445347050003825,
+      0.043488083256417835,
+      0.03629929505518581,
+      0.023905060940755087,
+      0.022416102300829892,
+      0.018902118577073395,
+      0.01731796799525124,
+      0.013761028552228239,
+      0.009747103324353945,
+      0.008059142859638645,
+      0.007980950187945734,
+      0.007866088130287718,
+      0.007389250859066767,
+      0.007182106652655454
+    ],
+    "cumulative_explained_variance": 0.9550442476047268
+  },
+  "environment": {
+    "python": "3.13.6",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "PyYAML": "6.0.3",
+    "seaborn": "0.13.2",
+    "threadpoolctl": "3.7.0",
+    "pytest": "9.2.0"
+  },
+  "code": {
+    "revision": "7e984fda6fbadf5e0dff86817b1b8184d8c5fa40",
+    "working_tree_dirty": true
+  },
+  "classification_decision": {
+    "method": "estimator.predict; no threshold tuning",
+    "positive_class": 1,
+    "class_labels": [
+      0,
+      1
+    ]
+  },
+  "limitations": [
+    "CV scores selected the best parameters and are development estimates, not unbiased final performance.",
+    "Scientific feature timing/population approvals remain recorded separately in reports/decisions.md.",
+    "No final candidate/threshold selection or final supervised test evaluation is performed by this utility."
+  ]
+}

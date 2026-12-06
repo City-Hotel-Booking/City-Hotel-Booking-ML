@@ -1,0 +1,37 @@
+{
+  "contribution_owner": "Youssef Gerges",
+  "startup_training": false,
+  "frozen_artifact_unchanged": true,
+  "frozen_selection_unchanged": true,
+  "demonstration_input": {
+    "LeadTime": 21,
+    "ArrivalDateYear": 2017,
+    "ArrivalDateMonth": "July",
+    "ArrivalDateWeekNumber": 28,
+    "ArrivalDateDayOfMonth": 15,
+    "Adults": 2,
+    "Children": null,
+    "Babies": 0,
+    "Meal": "BB",
+    "MarketSegment": "Direct",
+    "DistributionChannel": "Direct",
+    "IsRepeatedGuest": 0,
+    "PreviousCancellations": 0,
+    "PreviousBookingsNotCanceled": 0,
+    "ReservedRoomType": "A",
+    "CustomerType": "Transient"
+  },
+  "prediction": {
+    "is_canceled": 0,
+    "cancellation_probability": 0.12214567457912162,
+    "decision_threshold": 0.2
+  },
+  "repeat_load_identical": true,
+  "missing_children_imputed": true,
+  "unseen_category_supported": true,
+  "invalid_inputs": {
+    "negative_count": "rejected as expected",
+    "target_leakage": "rejected as expected",
+    "missing_required": "rejected as expected"
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "task": "classification",
+  "model": "RandomForestClassifier",
+  "parameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": null,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 100,
+    "n_jobs": 1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "data_checksum": "6796f5b9b2b9e7281662b29730fc2880f8e614107d0d14d09be2ede1a6e605a4",
+  "feature_policy_version": "m1-draft-1",
+  "split_version": "m1-group-stratified-v1",
+  "evaluation_subset": "validation",
+  "seed": 42,
+  "metrics": {
+    "accuracy": 0.6387091352214472,
+    "precision": 0.6563380281690141,
+    "recall": 0.28157099697885196,
+    "f1": 0.3940803382663848,
+    "roc_auc": 0.6921245807470872,
+    "average_precision": 0.6087761679608671
+  },
+  "train_seconds": 4.845366716384888,
+  "search_seconds": 25.804362800030503,
+  "timing_notes": {
+    "train_seconds": "Best full-training pipeline refit only",
+    "search_seconds": "CV candidate evaluation plus best training refit"
+  },
+  "command": "python -m src.classification.milestone2 develop",
+  "figure_paths": [
+    "outputs\\classification_m2_youssef_20261206\\forest_baseline_confusion.png"
+  ],
+  "stage": "baseline",
+  "test_set_evaluated": false,
+  "validation_set_evaluated": true,
+  "selection_complete": false,
+  "features": [
+    "LeadTime",
+    "ArrivalDateYear",
+    "ArrivalDateMonth",
+    "ArrivalDateWeekNumber",
+    "ArrivalDateDayOfMonth",
+    "Adults",
+    "Children",
+    "Babies",
+    "Meal",
+    "MarketSegment",
+    "DistributionChannel",
+    "IsRepeatedGuest",
+    "PreviousCancellations",
+    "PreviousBookingsNotCanceled",
+    "ReservedRoomType",
+    "CustomerType"
+  ],
+  "model_family": "tree",
+  "preprocessing": {
+    "numeric_imputation": "median",
+    "numeric_scaling": "standard",
+    "categorical_imputation": "constant_missing",
+    "categorical_encoding": "one_hot",
+    "unknown_categories": "ignore",
+    "high_cardinality_encoding": "one_hot_rare",
+    "high_cardinality_min_frequency": 20,
+    "skewed_numeric_features": [
+      "LeadTime"
+    ]
+  },
+  "population": {
+    "task": "classification",
+    "data_checksum": "6796f5b9b2b9e7281662b29730fc2880f8e614107d0d14d09be2ede1a6e605a4",
+    "split_version": "m1-group-stratified-v1",
+    "feature_policy_version": "m1-draft-1",
+    "evaluation_pool": "train",
+    "source_training_rows": 55532,
+    "eligible_training_rows": 55532,
+    "excluded_nonfinite_adr": 0,
+    "population": "all_valid_binary_training_labels",
+    "scientific_status": "provisional snapshot features; see reports/decisions.md",
+    "grouping": "SHA-256 of all 31 source fields after trim/NULL normalization"
+  },
+  "protocol": {
+    "protocol_version": "m2-group-cv-v1",
+    "n_splits": 5,
+    "seed": 42,
+    "regression_scoring": "neg_mean_absolute_error",
+    "classification_scoring": "f1",
+    "search_n_jobs": 1,
+    "final_fit": "train_only"
+  },
+  "fold_fingerprint": "dff3312f931837e6ed12f0ddb48b898e1cbe0d7552151e5be7aed5c7c7e0df33",
+  "fold_strategy": "StratifiedGroupKFold",
+  "scoring": "f1",
+  "score_direction": "higher search score is better; negate neg_* errors for reporting",
+  "search_type": "grid",
+  "search_space": {},
+  "candidate_count": 1,
+  "cv_fit_count": 5,
+  "best_parameters": {},
+  "trials": [
+    {
+      "parameters": {},
+      "mean_cv_score": 0.7081253136179935,
+      "std_cv_score": 0.024244267052501857,
+      "fold_scores": [
+        0.6770140428677014,
+        0.7290605378509655,
+        0.7202330379900473,
+        0.7334678855514662,
+        0.6808510638297872
+      ],
+      "mean_fit_seconds": 3.890623998641968,
+      "mean_score_seconds": 0.2877986431121826,
+      "rank": 1
+    }
+  ],
+  "representation": {
+    "representation": "original",
+    "prepared_features": 50
+  },
+  "environment": {
+    "python": "3.13.6",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "PyYAML": "6.0.3",
+    "seaborn": "0.13.2",
+    "threadpoolctl": "3.7.0",
+    "pytest": "9.2.0"
+  },
+  "code": {
+    "revision": "7e984fda6fbadf5e0dff86817b1b8184d8c5fa40",
+    "working_tree_dirty": true
+  },
+  "classification_decision": {
+    "method": "predict_proba >= decision_threshold",
+    "positive_class": 1,
+    "class_labels": [
+      0,
+      1
+    ],
+    "fixed_threshold": 0.5,
+    "threshold_selection_pool": "validation"
+  },
+  "limitations": [
+    "CV chooses hyperparameters using estimator.predict; validation chooses candidate and threshold.",
+    "Validation scores are selection estimates and may be optimistic after multiple comparisons.",
+    "H2 is a later snapshot; booking-entry timing and future-period generalization remain provisional."
+  ],
+  "selection_rule": "Maximum validation F1 over declared candidates and thresholds; ties prefer threshold nearest 0.5, then declaration order, then lower threshold.",
+  "confusion_matrix": [
+    [
+      6202,
+      732
+    ],
+    [
+      3567,
+      1398
+    ]
+  ],
+  "metric_notes": {},
+  "decision_threshold": 0.5,
+  "positive_class": 1,
+  "selected_threshold": {
+    "metrics": {
+      "accuracy": 0.6109757122447265,
+      "precision": 0.5231724137931034,
+      "recall": 0.7639476334340383,
+      "f1": 0.621039705280393,
+      "roc_auc": 0.6921245807470872,
+      "average_precision": 0.6087761679608671
+    },
+    "confusion_matrix": [
+      [
+        3477,
+        3457
+      ],
+      [
+        1172,
+        3793
+      ]
+    ],
+    "metric_notes": {},
+    "decision_threshold": 0.1,
+    "positive_class": 1
+  },
+  "row_counts": {
+    "train": 55532,
+    "validation": 11899
+  }
+}

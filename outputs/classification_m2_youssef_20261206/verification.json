@@ -1,0 +1,56 @@
+{
+  "contribution_owner": "Youssef Gerges",
+  "base_revision": "3f955048b6e8f19cc2d898f960a898acf363a197",
+  "source_files": {
+    "src/classification/milestone2.py": "488c864435f4ce940a44ac3f4bda2dd125c593b6df6940df7a9b2aa7fe376bc0",
+    "tests/test_classification_milestone2.py": "979d3f253a8aa5735d4f00447d062eea7f87dd7085be55dc49fc507a7ba8faa8"
+  },
+  "original_patch_sha256": "16a74635bb3e410e7b6dbadfb03cee126d1a3af5cc7f69f4ef262e0bcace4228",
+  "protected_files_unchanged": {
+    "outputs/data/split_manifest.csv": true,
+    "outputs/data/split_metadata.json": true,
+    "outputs/regression_m2/boost_baseline_cv.json": true,
+    "outputs/regression_m2/boost_baseline_validation.json": true,
+    "outputs/regression_m2/boost_tuned_cv.json": true,
+    "outputs/regression_m2/boost_tuned_validation.json": true,
+    "outputs/regression_m2/comparison.csv": true,
+    "outputs/regression_m2/comparison.png": true,
+    "outputs/regression_m2/development_reproduction.json": true,
+    "outputs/regression_m2/final_test.json": true,
+    "outputs/regression_m2/forest_baseline_cv.json": true,
+    "outputs/regression_m2/forest_baseline_validation.json": true,
+    "outputs/regression_m2/forest_tuned_cv.json": true,
+    "outputs/regression_m2/forest_tuned_validation.json": true,
+    "outputs/regression_m2/freeze.json": true,
+    "outputs/regression_m2/linear_baseline_cv.json": true,
+    "outputs/regression_m2/linear_baseline_validation.json": true,
+    "outputs/regression_m2/linear_pca_cv.json": true,
+    "outputs/regression_m2/linear_pca_validation.json": true,
+    "outputs/regression_m2/linear_tuned_cv.json": true,
+    "outputs/regression_m2/linear_tuned_validation.json": true
+  },
+  "final_test_evaluated": true,
+  "final_result_sha256": "c99027ec5203b9a314bdc6576fd8cbbdea2284be709e4db06f2dd4b99ce3a64e",
+  "checksum_scheme": "sha256; JSON/YAML/CSV normalize CRLF to LF",
+  "shared_fold_fingerprint": "dff3312f931837e6ed12f0ddb48b898e1cbe0d7552151e5be7aed5c7c7e0df33",
+  "development_duplicate_group_summary": {
+    "train": {
+      "rows": 55532,
+      "distinct_groups": 30050,
+      "rows_in_repeated_groups": 30908,
+      "duplicate_excess": 25482
+    },
+    "validation": {
+      "rows": 11899,
+      "distinct_groups": 11689,
+      "rows_in_repeated_groups": 420,
+      "duplicate_excess": 210
+    }
+  },
+  "focused_tests": "8 passed",
+  "full_tests": "232 passed, 2 subtests passed in 18.07s",
+  "inference_examples_verified": 3,
+  "smoke": "5 baseline/representation runs completed; no freeze or test evaluation",
+  "candidate_configurations": 27,
+  "cv_fits": 135
+}
