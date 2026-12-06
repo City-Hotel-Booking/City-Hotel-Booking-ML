@@ -1,0 +1,147 @@
+City Hotel Booking ML — Classification Milestone 2
+Contribution owner: Youssef Gerges
+Status: development completed; frozen selection awaiting explicit final-test approval.
+
+Method
+All frozen training rows with valid binary labels. Positive class: IsCanceled=1.
+Shared preprocessing, seed 42, five-fold StratifiedGroupKFold; preprocessing/reduction fitted inside folds.
+27 configurations / 135 CV fits; eight best-training refits. CV selects hyperparameters by mean fold F1.
+Validation selects among eight declared rows and 17 thresholds (0.10 to 0.90 in 0.05 steps).
+Selection: maximum validation F1; ties prefer threshold nearest 0.5, declaration order, then lower threshold.
+The trained artifact uses training only; no train+validation refit.
+
+Validation comparison (selection estimates, not final test performance)
+Candidate | CV F1 | F1 at 0.5 | selected threshold | selected F1 | precision | recall | ROC-AUC | AP | search seconds
+forest_tuned | 0.738323 | 0.310728 | 0.20 | 0.655286 | 0.520180 | 0.885196 | 0.721647 | 0.632089 | 185.42
+boost_baseline | 0.731531 | 0.196773 | 0.20 | 0.653379 | 0.539329 | 0.828600 | 0.712111 | 0.616915 | 14.16
+boost_tuned | 0.740556 | 0.257522 | 0.25 | 0.649651 | 0.532441 | 0.833031 | 0.705503 | 0.607808 | 95.16
+logistic_tuned | 0.717760 | 0.334826 | 0.20 | 0.631334 | 0.485232 | 0.903323 | 0.639705 | 0.519470 | 34.78
+logistic_baseline | 0.716821 | 0.184576 | 0.15 | 0.630954 | 0.486010 | 0.899094 | 0.639444 | 0.519297 | 6.30
+logistic_pca | 0.709930 | 0.185089 | 0.15 | 0.630751 | 0.484254 | 0.904330 | 0.635351 | 0.519204 | 5.66
+logistic_lda | 0.698659 | 0.154445 | 0.15 | 0.621506 | 0.481069 | 0.877744 | 0.617930 | 0.486542 | 5.17
+forest_baseline | 0.708125 | 0.394080 | 0.10 | 0.621040 | 0.523172 | 0.763948 | 0.692125 | 0.608776 | 25.80
+
+Frozen selection
+{
+  "candidate": "forest_tuned",
+  "selection_rule": "Maximum validation F1 over declared candidates and thresholds; ties prefer threshold nearest 0.5, then declaration order, then lower threshold.",
+  "fit_pool": "train",
+  "features": [
+    "LeadTime",
+    "ArrivalDateYear",
+    "ArrivalDateMonth",
+    "ArrivalDateWeekNumber",
+    "ArrivalDateDayOfMonth",
+    "Adults",
+    "Children",
+    "Babies",
+    "Meal",
+    "MarketSegment",
+    "DistributionChannel",
+    "IsRepeatedGuest",
+    "PreviousCancellations",
+    "PreviousBookingsNotCanceled",
+    "ReservedRoomType",
+    "CustomerType"
+  ],
+  "contribution_owner": "Youssef Gerges",
+  "threshold": 0.2,
+  "positive_class": 1,
+  "class_labels": [
+    0,
+    1
+  ],
+  "artifact_sha256": "7233b726e8f4836db24be27d1810fc1d329a486f5cb1c0dcddb649c35905d73e",
+  "validation_record_sha256": "236ab16124f274570bb47b428906a3e759ef1fb94bd2810ce6cd7a7137d878eb",
+  "config_sha256": "27204e2be74648275683316b852612376a2844c719ee9d8e155cc041734ccf33",
+  "manifest_sha256": "4b07b6932492ce04a0df57f9c2926d48040babafb80b983b01e5b0314a118873",
+  "checksum_scheme": "sha256; JSON/YAML/CSV normalize CRLF to LF"
+}
+
+Selected validation metrics
+{
+  "metrics": {
+    "accuracy": 0.6113959156231616,
+    "precision": 0.5201799029470944,
+    "recall": 0.8851963746223565,
+    "f1": 0.6552855225883405,
+    "roc_auc": 0.7216468263131798,
+    "average_precision": 0.6320890234402319
+  },
+  "confusion_matrix": [
+    [
+      2880,
+      4054
+    ],
+    [
+      570,
+      4395
+    ]
+  ],
+  "metric_notes": {},
+  "decision_threshold": 0.2,
+  "positive_class": 1
+}
+
+Interpretation and limitations
+Threshold selection substantially changes precision/recall; inspect both rather than accuracy alone.
+The strongest validation F1 determines selection even if its default-threshold CV score is lower.
+PCA/LDA use the same untuned logistic settings and shared linear preprocessing as logistic_baseline.
+Their component counts and retained variance are recorded in each CV JSON representation field.
+Validation is reused for candidate and threshold selection, so reported development scores may be optimistic.
+There is a large default-threshold generalization gap: selected forest CV F1=0.738323 versus validation F1=0.310728 at 0.5.
+Threshold selection raises validation F1 to 0.655286 but does not establish that this gap is resolved on unseen data.
+Frozen largest-group-first outer assignments produce different duplicate-group compositions; this is a diagnostic, not a demonstrated cause of the gap.
+{
+  "train": {
+    "rows": 55532,
+    "distinct_groups": 30050,
+    "rows_in_repeated_groups": 30908,
+    "duplicate_excess": 25482
+  },
+  "validation": {
+    "rows": 11899,
+    "distinct_groups": 11689,
+    "rows_in_repeated_groups": 420,
+    "duplicate_excess": 210
+  }
+}
+H2 is a later snapshot; booking-entry feature timing remains provisional. Group-random evaluation does not measure future-period drift.
+Existing team attribution is preserved. Contribution metadata does not assert sole authorship.
+
+Checks
+Focused tests: 8 passed. Full suite: 232 passed, 2 subtests passed in 20.72 seconds.
+Smoke: all five baseline/representation runs completed. Final test: NOT EVALUATED.
+Unrelated regression outputs and split files match the initial byte snapshots.
+Pipeline probability outputs matched exactly after save/reload on every validation row.
+
+Inference
+from src.classification.milestone2 import load_classification, predict_booking
+pipeline, freeze = load_classification('outputs/classification_m2_youssef_20261206')
+result = predict_booking(pipeline, booking, config, freeze['threshold'])
+The fitted artifact remains local and is excluded from Git under CONTRIBUTING.md. Copy the trusted local artifact for inference.
+Load only trusted local joblib files. The loader verifies artifact/evidence hashes and threshold/class ordering.
+
+Reproduction commands (PowerShell, repository root)
+.\.venv\Scripts\python.exe -B -m pytest tests/test_classification_milestone2.py -q -p no:cacheprovider
+.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider
+.\.venv\Scripts\python.exe -B -m src.classification.milestone2 develop --smoke --output outputs/tmp/classification_smoke_NEW
+.\.venv\Scripts\python.exe -B -m src.classification.milestone2 develop --output outputs/classification_m2_NEW
+After explicit review/approval only:
+.\.venv\Scripts\python.exe -B -m src.classification.milestone2 final --approved-final --output outputs/classification_m2_youssef_20261206
+Do not retune after observing final test results. Existing run folders are never overwritten.
+
+Environment
+{
+  "python": "3.13.6",
+  "numpy": "2.5.4",
+  "pandas": "3.1.0",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.9.1",
+  "joblib": "1.6.0",
+  "matplotlib": "3.11.2",
+  "PyYAML": "6.0.3",
+  "seaborn": "0.13.2",
+  "threadpoolctl": "3.7.0",
+  "pytest": "9.2.0"
+}

@@ -1,0 +1,77 @@
+[
+  {
+    "booking": {
+      "LeadTime": 88,
+      "ArrivalDateYear": 2015,
+      "ArrivalDateMonth": "July",
+      "ArrivalDateWeekNumber": 27,
+      "ArrivalDateDayOfMonth": 1,
+      "Adults": 2,
+      "Children": 0,
+      "Babies": 0,
+      "Meal": "BB",
+      "MarketSegment": "Online TA",
+      "DistributionChannel": "TA/TO",
+      "IsRepeatedGuest": 0,
+      "PreviousCancellations": 0,
+      "PreviousBookingsNotCanceled": 0,
+      "ReservedRoomType": "A",
+      "CustomerType": "Transient"
+    },
+    "prediction": {
+      "is_canceled": 1,
+      "cancellation_probability": 0.6611661117705626,
+      "decision_threshold": 0.2
+    }
+  },
+  {
+    "booking": {
+      "LeadTime": 65,
+      "ArrivalDateYear": 2015,
+      "ArrivalDateMonth": "July",
+      "ArrivalDateWeekNumber": 27,
+      "ArrivalDateDayOfMonth": 1,
+      "Adults": 1,
+      "Children": 0,
+      "Babies": 0,
+      "Meal": "BB",
+      "MarketSegment": "Online TA",
+      "DistributionChannel": "TA/TO",
+      "IsRepeatedGuest": 0,
+      "PreviousCancellations": 0,
+      "PreviousBookingsNotCanceled": 0,
+      "ReservedRoomType": "A",
+      "CustomerType": "Transient"
+    },
+    "prediction": {
+      "is_canceled": 1,
+      "cancellation_probability": 0.6265458163223687,
+      "decision_threshold": 0.2
+    }
+  },
+  {
+    "booking": {
+      "LeadTime": 92,
+      "ArrivalDateYear": 2015,
+      "ArrivalDateMonth": "July",
+      "ArrivalDateWeekNumber": 27,
+      "ArrivalDateDayOfMonth": 1,
+      "Adults": 2,
+      "Children": 0,
+      "Babies": 0,
+      "Meal": "BB",
+      "MarketSegment": "Online TA",
+      "DistributionChannel": "TA/TO",
+      "IsRepeatedGuest": 0,
+      "PreviousCancellations": 0,
+      "PreviousBookingsNotCanceled": 0,
+      "ReservedRoomType": "A",
+      "CustomerType": "Transient"
+    },
+    "prediction": {
+      "is_canceled": 1,
+      "cancellation_probability": 0.6688179936229599,
+      "decision_threshold": 0.2
+    }
+  }
+]
