@@ -1,0 +1,49 @@
+{
+  "full_test_suite": {
+    "passed": 253,
+    "subtests_passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "checked_date": "2026-12-09",
+    "base_revision": "d590d37b03ad02cd01466fee6f2731b396e8fbc5",
+    "command": "python -B -m pytest -q -p no:cacheprovider --basetemp outputs/tmp/clustering_pr_final_tests --tb=short"
+  },
+  "independent_verifier": "passed; see verification.json",
+  "cli_view": "passed without training",
+  "cli_prediction": {
+    "example_rows": 3,
+    "assigned_clusters": [
+      0,
+      1,
+      0
+    ],
+    "no_retraining": true
+  },
+  "pip_check": "No broken requirements found.",
+  "protected_file_audit": {
+    "files_checked": 127,
+    "intentional_changes": [
+      "tests/test_clustering.py",
+      "main.py"
+    ],
+    "all_other_protected_files_byte_identical": true
+  },
+  "figures_inspected": [
+    "bounded3_comparison_pca.png",
+    "final_clusters.png",
+    "bounded3_agglomerative_optimized_dendrogram.png"
+  ],
+  "report_metrics_and_local_links": "checked",
+  "submission_review": {
+    "latest_remote_main_verified": "d590d37b03ad02cd01466fee6f2731b396e8fbc5",
+    "additional_m2_contract_tests": 7,
+    "unrelated_working_files_excluded": 16,
+    "duplicate_test_extraction": "moved outside the Git checkout before full-suite verification"
+  },
+  "source_verification_portability": {
+    "line_endings": "LF/CRLF accepted; code changes rejected",
+    "verification_utility": "digest reported separately from original experiment sources",
+    "tests_added": 2,
+    "independent_verifier": "passed after update"
+  }
+}

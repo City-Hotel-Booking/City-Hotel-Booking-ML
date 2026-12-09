@@ -1,0 +1,11 @@
+representation,algorithm,stage,parameters,silhouette,davies_bouldin,n_clusters,minimum_share,maximum_share,eligible,converged,fit_seconds,stability_mean_ari
+shared,kmeans,baseline,"{""n_clusters"": 3}",0.5759317446245201,0.4858152486860097,3,0.0002,0.977,False,True,0.36059120000572875,0.465417846211012
+shared,agglomerative,baseline,"{""linkage"": ""ward"", ""n_clusters"": 3}",0.5711827056612175,0.4769750537189748,3,0.0002,0.9772,False,True,5.893112999983714,0.4496270750555311
+shared,gmm,baseline,"{""covariance_type"": ""diag"", ""n_components"": 3, ""reg_covar"": 0.001}",0.28300239452672554,1.992799226714726,3,0.0002,0.804,False,True,0.2550243000005139,0.9690922286059258
+shared,gmm,optimized,"{""covariance_type"": ""tied"", ""n_components"": 2, ""reg_covar"": 0.001}",0.35759254338450297,2.4260926612321927,2,0.098,0.902,True,True,0.8608447000005981,0.6562370943158046
+bounded3,kmeans,baseline,"{""n_clusters"": 3}",0.14830028886579336,2.1394333551584226,3,0.2168,0.4272,True,True,0.7631212999986019,1.0
+bounded3,kmeans,optimized,"{""n_clusters"": 2}",0.2210475841689384,1.8542055132789852,2,0.2172,0.7828,True,True,0.571582300006412,0.9270865384943592
+bounded3,agglomerative,baseline,"{""linkage"": ""ward"", ""n_clusters"": 3}",0.24163220904423058,1.6186980434094271,3,0.0466,0.7384,True,True,6.10571349998645,0.910749483172745
+bounded3,agglomerative,optimized,"{""linkage"": ""ward"", ""n_clusters"": 3}",0.24163220904423058,1.6186980434094271,3,0.0466,0.7384,True,True,6.10571349998645,0.910749483172745
+bounded3,gmm,baseline,"{""covariance_type"": ""diag"", ""n_components"": 3, ""reg_covar"": 0.001}",0.12261303842935746,2.834892615072542,3,0.0788,0.6054,True,True,0.5775275999912992,0.6130847589018626
+bounded3,gmm,optimized,"{""covariance_type"": ""diag"", ""n_components"": 2, ""reg_covar"": 0.01}",0.2111742987800629,3.0122075208491568,2,0.1938,0.8062,True,True,0.675348100005067,1.0

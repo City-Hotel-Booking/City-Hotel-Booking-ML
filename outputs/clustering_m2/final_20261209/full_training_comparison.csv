@@ -1,0 +1,3 @@
+representation,algorithm,stage,parameters,silhouette,davies_bouldin,n_clusters,minimum_share,maximum_share,eligible,converged,fit_seconds,stability_mean_ari
+bounded3,kmeans,full_training_refit,"{""n_clusters"": 2}",0.21812762141197783,2.095300997953447,2,0.27456241446373264,0.7254375855362674,True,True,2.899126399992383,0.9270865384943592
+bounded3,gmm,full_training_refit,"{""covariance_type"": ""diag"", ""n_components"": 2, ""reg_covar"": 0.01}",0.20141535752556777,2.9109193062813348,2,0.15720665562198372,0.8427933443780162,True,True,3.38356709999789,1.0

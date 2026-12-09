@@ -1,0 +1,175 @@
+{
+  "effective_config": {
+    "project": {
+      "name": "city-hotel-booking-demand",
+      "random_seed": 42
+    },
+    "data": {
+      "raw_path": "data/H2.csv",
+      "expected_rows": 79330,
+      "expected_columns": 31,
+      "null_token": "NULL",
+      "strip_padded_text": true
+    },
+    "targets": {
+      "regression": "ADR",
+      "classification": "IsCanceled"
+    },
+    "decisions": {
+      "prediction_point": {
+        "regression": "at_booking_entry",
+        "classification": "at_booking_entry",
+        "clustering": "at_booking_entry"
+      },
+      "prediction_point_status": "starting_assumption",
+      "adr_population": "all_bookings_with_finite_adr",
+      "duplicate_policy": "preserve_rows_group_identical_for_split",
+      "invalid_row_policy": "flag_without_automatic_removal",
+      "split_method": "stratified_group_random",
+      "split_parameters": {
+        "train": 0.7,
+        "validation": 0.15,
+        "test": 0.15,
+        "stratify_column": "IsCanceled",
+        "group_columns": "all_31_source_columns"
+      },
+      "feature_policy_reference": "src.features.policy",
+      "feature_policy_version": "m1-draft-1",
+      "split_version": "m1-group-stratified-v1"
+    },
+    "preprocessing": {
+      "numeric_imputation": "median",
+      "numeric_scaling": "standard",
+      "categorical_imputation": "constant_missing",
+      "categorical_encoding": "one_hot",
+      "unknown_categories": "ignore",
+      "high_cardinality_encoding": "one_hot_rare",
+      "high_cardinality_min_frequency": 20,
+      "skewed_numeric_features": [
+        "LeadTime"
+      ]
+    },
+    "baselines": {
+      "regression": null,
+      "classification": null,
+      "clustering": null
+    },
+    "evaluation": {
+      "protocol_version": "m2-group-cv-v1",
+      "n_splits": 5,
+      "seed": 42,
+      "regression_scoring": "neg_mean_absolute_error",
+      "classification_scoring": "f1",
+      "search_n_jobs": 1,
+      "final_fit": "train_only"
+    },
+    "paths": {
+      "artifacts": "artifacts",
+      "data_outputs": "outputs/data",
+      "eda_outputs": "outputs/eda",
+      "regression_outputs": "outputs/regression",
+      "classification_outputs": "outputs/classification",
+      "clustering_outputs": "outputs/clustering",
+      "reports": "reports"
+    }
+  },
+  "features": [
+    "LeadTime",
+    "ArrivalDateMonth",
+    "Adults",
+    "Children",
+    "Babies",
+    "Meal",
+    "MarketSegment",
+    "DistributionChannel",
+    "IsRepeatedGuest",
+    "ReservedRoomType",
+    "CustomerType"
+  ],
+  "training_rows": 55532,
+  "sample_rows": 5000,
+  "seed": 42,
+  "k_values": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "linkages": [
+    "ward",
+    "complete",
+    "average"
+  ],
+  "distance": "euclidean",
+  "baseline": "Ward linkage, K=3; same-sample K-Means K=3 reference",
+  "data_sha256": "6796f5b9b2b9e7281662b29730fc2880f8e614107d0d14d09be2ede1a6e605a4",
+  "preprocessor_fit_population": "all frozen training rows; reused for sample comparisons",
+  "model_fit_population": "fixed uniform sample without replacement of training rows",
+  "silhouette_population": "same fixed uniform sample of up to 3000 comparison bookings for every model",
+  "davies_bouldin_population": "all comparison bookings; not all training bookings",
+  "hierarchy_implementation": "scipy linkage, cut_tree; full tree once per linkage",
+  "timing": "Hierarchy fit_seconds includes full tree construction plus cut; tree reused across K. K-Means fit only.",
+  "pca": {
+    "fit_population": "comparison sample",
+    "purpose": "visualization only",
+    "explained_variance_ratio": [
+      0.33612430669744764,
+      0.13185991526475035
+    ]
+  },
+  "command": [
+    "C:\\Users\\MASTER\\OneDrive\\Documents\\ChatGPT\\Machine learning 2\\City-Hotel-Booking-ML\\venv\\aya-m2\\Scripts\\python.exe",
+    "-m",
+    "src.clustering.agglomerative_search",
+    "--output",
+    "outputs/clustering_m2/agglomerative_20261209"
+  ],
+  "environment": {
+    "python": "3.13.6",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "metric_notes": {
+    "agglomerative_ward_k2": {
+      "silhouette": "Fixed uniform sample has fewer than two clusters or only singleton clusters; sample was not redrawn."
+    },
+    "agglomerative_ward_k3": {},
+    "agglomerative_ward_k4": {},
+    "agglomerative_ward_k5": {},
+    "agglomerative_ward_k6": {},
+    "agglomerative_complete_k2": {
+      "silhouette": "Fixed uniform sample has fewer than two clusters or only singleton clusters; sample was not redrawn."
+    },
+    "agglomerative_complete_k3": {},
+    "agglomerative_complete_k4": {},
+    "agglomerative_complete_k5": {},
+    "agglomerative_complete_k6": {},
+    "agglomerative_average_k2": {
+      "silhouette": "Fixed uniform sample has fewer than two clusters or only singleton clusters; sample was not redrawn."
+    },
+    "agglomerative_average_k3": {},
+    "agglomerative_average_k4": {},
+    "agglomerative_average_k5": {},
+    "agglomerative_average_k6": {},
+    "kmeans_none_k2": {
+      "silhouette": "Fixed uniform sample has fewer than two clusters or only singleton clusters; sample was not redrawn."
+    },
+    "kmeans_none_k3": {},
+    "kmeans_none_k4": {},
+    "kmeans_none_k5": {},
+    "kmeans_none_k6": {}
+  },
+  "validation_or_test_used": false,
+  "final_model_selected": false,
+  "limitations": [
+    "Sample scores are not directly comparable with earlier full-training fits.",
+    "No hierarchy subsampling stability analysis yet.",
+    "Hierarchy has no native predict operation for new bookings.",
+    "High scores may reflect tiny groups or outliers; inspect profiles and sizes.",
+    "Inherited split uses outcome stratification and all-source-field duplicate grouping."
+  ]
+}

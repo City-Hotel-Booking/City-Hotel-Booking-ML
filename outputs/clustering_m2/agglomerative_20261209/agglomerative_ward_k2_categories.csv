@@ -1,0 +1,45 @@
+cluster,feature,category,count,share
+0,ArrivalDateMonth,August,556,0.11122224444888978
+0,ArrivalDateMonth,October,553,0.11062212442488498
+0,ArrivalDateMonth,May,537,0.10742148429685937
+0,ArrivalDateMonth,June,498,0.09961992398479697
+0,ArrivalDateMonth,September,497,0.09941988397679535
+0,ArrivalDateMonth,July,480,0.09601920384076815
+0,ArrivalDateMonth,April,434,0.08681736347269454
+0,ArrivalDateMonth,March,391,0.07821564312862572
+0,ArrivalDateMonth,February,298,0.05961192238447689
+0,ArrivalDateMonth,November,289,0.05781156231246249
+0,ArrivalDateMonth,December,242,0.048409681936387276
+0,ArrivalDateMonth,January,224,0.04480896179235847
+0,Meal,BB,3984,0.7969593918783757
+0,Meal,SC,567,0.11342268453690738
+0,Meal,HB,443,0.08861772354470894
+0,Meal,FB,5,0.0010002000400080016
+0,MarketSegment,Online TA,1934,0.38687737547509504
+0,MarketSegment,Offline TA/TO,1272,0.2544508901780356
+0,MarketSegment,Groups,1191,0.23824764952990599
+0,MarketSegment,Direct,362,0.07241448289657931
+0,MarketSegment,Corporate,190,0.03800760152030406
+0,MarketSegment,Complementary,38,0.007601520304060812
+0,MarketSegment,Aviation,12,0.002400480096019204
+0,DistributionChannel,TA/TO,4385,0.8771754350870175
+0,DistributionChannel,Direct,407,0.08141628325665133
+0,DistributionChannel,Corporate,199,0.03980796159231846
+0,DistributionChannel,GDS,8,0.0016003200640128026
+0,ReservedRoomType,A,4161,0.832366473294659
+0,ReservedRoomType,D,596,0.11922384476895379
+0,ReservedRoomType,E,83,0.016603320664132826
+0,ReservedRoomType,F,75,0.015003000600120024
+0,ReservedRoomType,B,55,0.011002200440088018
+0,ReservedRoomType,G,26,0.005201040208041608
+0,ReservedRoomType,P,3,0.000600120024004801
+0,CustomerType,Transient,3459,0.6919383876775355
+0,CustomerType,Transient-Party,1381,0.27625525105021004
+0,CustomerType,Contract,142,0.028405681136227247
+0,CustomerType,Group,17,0.0034006801360272052
+1,ArrivalDateMonth,January,1,1.0
+1,Meal,BB,1,1.0
+1,MarketSegment,Online TA,1,1.0
+1,DistributionChannel,TA/TO,1,1.0
+1,ReservedRoomType,D,1,1.0
+1,CustomerType,Transient,1,1.0

@@ -1,0 +1,4 @@
+LeadTime,ArrivalDateMonth,Adults,Children,Babies,Meal,MarketSegment,DistributionChannel,IsRepeatedGuest,ReservedRoomType,CustomerType
+30,July,2,0,0,BB,Online TA,TA/TO,0,A,Transient
+5,October,1,0,0,BB,Corporate,Corporate,1,A,Transient
+90,August,2,2,0,HB,Direct,Direct,0,D,Transient

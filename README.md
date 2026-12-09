@@ -1,5 +1,12 @@
 # City Hotel Booking Demand
 
+Aya's Milestone 2 clustering contribution: see the
+[run and demonstration guide](docs/clustering_m2_guide.md) and
+[clustering report](reports/clustering_m2.md). From an installed environment,
+`python main.py cluster view` displays the saved comparison without training.
+`python main.py cluster run` regenerates experiments and local artifacts;
+existing evidence is preserved, so use new output/artifact paths for reruns.
+
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![Regression](https://img.shields.io/badge/Task-Regression-2563EB)
 ![Classification](https://img.shields.io/badge/Task-Classification-7C3AED)
