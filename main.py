@@ -28,6 +28,17 @@ def build_parser() -> argparse.ArgumentParser:
     baseline.add_argument(
         "--task", required=True, choices=("regression", "classification", "clustering")
     )
+    cluster = commands.add_parser("cluster", help="Run, view or use the M2 clustering analysis.")
+    cluster_actions = cluster.add_subparsers(dest="cluster_action", required=True)
+    run = cluster_actions.add_parser("run", help="Search all three clustering algorithms; uses training only.")
+    run.add_argument("--output", default="outputs/clustering_m2/final_20261209")
+    run.add_argument("--artifacts", default="artifacts/clustering_m2/final_20261209")
+    view = cluster_actions.add_parser("view", help="Display saved comparisons without retraining.")
+    view.add_argument("--output", default="outputs/clustering_m2/final_20261209")
+    predict = cluster_actions.add_parser("predict", help="Assign bookings using a saved pipeline; no retraining.")
+    predict.add_argument("--input", required=True)
+    predict.add_argument("--output", required=True)
+    predict.add_argument("--artifacts", default="artifacts/clustering_m2/final_20261209")
     return parser
 
 
@@ -41,11 +52,20 @@ def main() -> int:
         config_path = PROJECT_ROOT / config_path
     try:
         config = load_config(config_path)
+        if args.command == "cluster":
+            module = import_module("src.clustering.complete")
+            if args.cluster_action == "run":
+                module.run(config, PROJECT_ROOT, PROJECT_ROOT / args.output, PROJECT_ROOT / args.artifacts)
+            elif args.cluster_action == "view":
+                module.view(PROJECT_ROOT / args.output)
+            else:
+                module.predict(PROJECT_ROOT / args.input, PROJECT_ROOT / args.output, PROJECT_ROOT / args.artifacts)
+            return 0
         module_name = (
             f"src.{args.task}.baseline" if args.command == "baseline" else RUNNERS[args.command]
         )
         import_module(module_name).run(config, PROJECT_ROOT)
-    except (NotImplementedError, FileNotFoundError, ValueError) as exc:
+    except (NotImplementedError, OSError, ValueError) as exc:
         parser.exit(2, f"{exc}\n")
     return 0
 

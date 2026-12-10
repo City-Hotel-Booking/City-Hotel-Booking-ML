@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "training_rows": 55532,
+  "comparison_rows": 5000,
+  "trial_count": 84,
+  "artifact_reload_all_training_assignments_equal": true,
+  "final_metrics_recomputed": true,
+  "source_checksums_match": true,
+  "sample_membership_and_selection_reconciled": true,
+  "validation_or_test_used": false
+}

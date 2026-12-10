@@ -1,0 +1,22 @@
+{
+  "Adults": {
+    "maximum": 4.0,
+    "missing": 0
+  },
+  "Children": {
+    "maximum": 3.0,
+    "missing": 1
+  },
+  "Babies": {
+    "maximum": 10.0,
+    "missing": 0
+  },
+  "LeadTime": {
+    "maximum": 629.0,
+    "missing": 0
+  },
+  "IsRepeatedGuest": {
+    "maximum": 1.0,
+    "missing": 0
+  }
+}

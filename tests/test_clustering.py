@@ -165,8 +165,8 @@ def test_cli_propagates_alternative_config_and_records_actual_command(experiment
     assert not (root / "outputs/clustering").exists()
 
 
-def test_m1_cli_has_baseline_route_and_no_m2_route():
+def test_m1_baseline_route_is_preserved_alongside_m2_clustering():
     args = cli.build_parser().parse_args(["baseline", "--task", "clustering"])
     assert args.command == "baseline" and args.task == "clustering"
-    with pytest.raises(SystemExit):
-        cli.build_parser().parse_args(["cluster", "view"])
+    view = cli.build_parser().parse_args(["cluster", "view"])
+    assert view.command == "cluster" and view.cluster_action == "view"

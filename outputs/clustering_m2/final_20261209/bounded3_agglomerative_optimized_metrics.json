@@ -1,0 +1,191 @@
+{
+  "task": "clustering",
+  "model": "agglomerative",
+  "representation": "bounded3",
+  "algorithm": "agglomerative",
+  "parameters": {
+    "n_clusters": 3,
+    "linkage": "ward"
+  },
+  "train_seconds": 6.10571349998645,
+  "metrics": {
+    "silhouette": 0.24163220904423058,
+    "davies_bouldin": 1.6186980434094271
+  },
+  "metric_notes": {},
+  "n_clusters": 3,
+  "cluster_sizes": [
+    3692,
+    1075,
+    233
+  ],
+  "minimum_share": 0.0466,
+  "maximum_share": 0.7384,
+  "converged": true,
+  "eligible": true,
+  "warnings": [],
+  "stage": "optimized",
+  "stability": {
+    "method": "subsampling; preprocessing fixed on full training (not an end-to-end resampling study)",
+    "mean_ari": 0.910749483172745,
+    "minimum_ari": 0.8229574038701288,
+    "comparisons": [
+      {
+        "seed": 7,
+        "kind": "reference_vs_subsample",
+        "rows": 4000,
+        "ari": 0.9770988172131593
+      },
+      {
+        "seed": 21,
+        "kind": "reference_vs_subsample",
+        "rows": 4000,
+        "ari": 0.8420989544770259
+      },
+      {
+        "seed": 84,
+        "kind": "reference_vs_subsample",
+        "rows": 4000,
+        "ari": 0.9997325099143872
+      },
+      {
+        "subsamples": [
+          0,
+          1
+        ],
+        "kind": "overlapping_subsamples",
+        "rows": 3196,
+        "ari": 0.8229574038701288
+      },
+      {
+        "subsamples": [
+          0,
+          2
+        ],
+        "kind": "overlapping_subsamples",
+        "rows": 3197,
+        "ari": 0.9764831819055366
+      },
+      {
+        "subsamples": [
+          1,
+          2
+        ],
+        "kind": "overlapping_subsamples",
+        "rows": 3211,
+        "ari": 0.8461260316562315
+      }
+    ]
+  },
+  "data_checksum": "6796f5b9b2b9e7281662b29730fc2880f8e614107d0d14d09be2ede1a6e605a4",
+  "feature_policy_version": "m1-draft-1",
+  "split_version": "m1-group-stratified-v1",
+  "evaluation_subset": "train_comparison_sample",
+  "seed": 42,
+  "command": "python main.py cluster run",
+  "figure_paths": [
+    "outputs/clustering_m2/final_20261209/bounded3_metrics.png"
+  ],
+  "features": [
+    "LeadTime",
+    "ArrivalDateMonth",
+    "Adults",
+    "Children",
+    "Babies",
+    "Meal",
+    "MarketSegment",
+    "DistributionChannel",
+    "IsRepeatedGuest",
+    "ReservedRoomType",
+    "CustomerType"
+  ],
+  "row_counts": {
+    "train": 55532,
+    "comparison": 5000
+  },
+  "effective_config": {
+    "project": {
+      "name": "city-hotel-booking-demand",
+      "random_seed": 42
+    },
+    "data": {
+      "raw_path": "data/H2.csv",
+      "expected_rows": 79330,
+      "expected_columns": 31,
+      "null_token": "NULL",
+      "strip_padded_text": true
+    },
+    "targets": {
+      "regression": "ADR",
+      "classification": "IsCanceled"
+    },
+    "decisions": {
+      "prediction_point": {
+        "regression": "at_booking_entry",
+        "classification": "at_booking_entry",
+        "clustering": "at_booking_entry"
+      },
+      "prediction_point_status": "starting_assumption",
+      "adr_population": "all_bookings_with_finite_adr",
+      "duplicate_policy": "preserve_rows_group_identical_for_split",
+      "invalid_row_policy": "flag_without_automatic_removal",
+      "split_method": "stratified_group_random",
+      "split_parameters": {
+        "train": 0.7,
+        "validation": 0.15,
+        "test": 0.15,
+        "stratify_column": "IsCanceled",
+        "group_columns": "all_31_source_columns"
+      },
+      "feature_policy_reference": "src.features.policy",
+      "feature_policy_version": "m1-draft-1",
+      "split_version": "m1-group-stratified-v1"
+    },
+    "preprocessing": {
+      "numeric_imputation": "median",
+      "numeric_scaling": "standard",
+      "categorical_imputation": "constant_missing",
+      "categorical_encoding": "one_hot",
+      "unknown_categories": "ignore",
+      "high_cardinality_encoding": "one_hot_rare",
+      "high_cardinality_min_frequency": 20,
+      "skewed_numeric_features": [
+        "LeadTime"
+      ]
+    },
+    "baselines": {
+      "regression": null,
+      "classification": null,
+      "clustering": null
+    },
+    "evaluation": {
+      "protocol_version": "m2-group-cv-v1",
+      "n_splits": 5,
+      "seed": 42,
+      "regression_scoring": "neg_mean_absolute_error",
+      "classification_scoring": "f1",
+      "search_n_jobs": 1,
+      "final_fit": "train_only"
+    },
+    "paths": {
+      "artifacts": "artifacts",
+      "data_outputs": "outputs/data",
+      "eda_outputs": "outputs/eda",
+      "regression_outputs": "outputs/regression",
+      "classification_outputs": "outputs/classification",
+      "clustering_outputs": "outputs/clustering",
+      "reports": "reports"
+    }
+  },
+  "environment": {
+    "python": "3.13.6",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "joblib": "1.6.0",
+    "PyYAML": "6.0.3",
+    "threadpoolctl": "3.7.0"
+  }
+}

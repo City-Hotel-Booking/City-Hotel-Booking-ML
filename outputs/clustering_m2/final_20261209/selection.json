@@ -1,0 +1,141 @@
+{
+  "analysis_winner": {
+    "representation": "bounded3",
+    "algorithm": "agglomerative",
+    "parameters": {
+      "n_clusters": 3,
+      "linkage": "ward"
+    },
+    "metrics": {
+      "silhouette": 0.24163220904423058,
+      "davies_bouldin": 1.6186980434094271
+    },
+    "stability": {
+      "method": "subsampling; preprocessing fixed on full training (not an end-to-end resampling study)",
+      "mean_ari": 0.910749483172745,
+      "minimum_ari": 0.8229574038701288,
+      "comparisons": [
+        {
+          "seed": 7,
+          "kind": "reference_vs_subsample",
+          "rows": 4000,
+          "ari": 0.9770988172131593
+        },
+        {
+          "seed": 21,
+          "kind": "reference_vs_subsample",
+          "rows": 4000,
+          "ari": 0.8420989544770259
+        },
+        {
+          "seed": 84,
+          "kind": "reference_vs_subsample",
+          "rows": 4000,
+          "ari": 0.9997325099143872
+        },
+        {
+          "subsamples": [
+            0,
+            1
+          ],
+          "kind": "overlapping_subsamples",
+          "rows": 3196,
+          "ari": 0.8229574038701288
+        },
+        {
+          "subsamples": [
+            0,
+            2
+          ],
+          "kind": "overlapping_subsamples",
+          "rows": 3197,
+          "ari": 0.9764831819055366
+        },
+        {
+          "subsamples": [
+            1,
+            2
+          ],
+          "kind": "overlapping_subsamples",
+          "rows": 3211,
+          "ari": 0.8461260316562315
+        }
+      ]
+    }
+  },
+  "assignment_model": {
+    "representation": "bounded3",
+    "algorithm": "kmeans",
+    "parameters": {
+      "n_clusters": 2
+    },
+    "metrics": {
+      "silhouette": 0.2210475841689384,
+      "davies_bouldin": 1.8542055132789852
+    },
+    "stability": {
+      "method": "initialization; same comparison bookings, not temporal or population stability",
+      "mean_ari": 0.9270865384943592,
+      "minimum_ari": 0.8177163462358982,
+      "comparisons": [
+        {
+          "seed_a": 42,
+          "seed_b": 7,
+          "ari": 1.0
+        },
+        {
+          "seed_a": 42,
+          "seed_b": 21,
+          "ari": 0.8177163462358982
+        },
+        {
+          "seed_a": 42,
+          "seed_b": 84,
+          "ari": 1.0
+        },
+        {
+          "seed_a": 42,
+          "seed_b": 123,
+          "ari": 1.0
+        },
+        {
+          "seed_a": 7,
+          "seed_b": 21,
+          "ari": 0.8177163462358982
+        },
+        {
+          "seed_a": 7,
+          "seed_b": 84,
+          "ari": 1.0
+        },
+        {
+          "seed_a": 7,
+          "seed_b": 123,
+          "ari": 1.0
+        },
+        {
+          "seed_a": 21,
+          "seed_b": 84,
+          "ari": 0.8177163462358982
+        },
+        {
+          "seed_a": 21,
+          "seed_b": 123,
+          "ari": 0.8177163462358982
+        },
+        {
+          "seed_a": 84,
+          "seed_b": 123,
+          "ari": 1.0
+        }
+      ]
+    }
+  },
+  "stable_candidate_available": true,
+  "native_stable_candidate_available": true,
+  "reason": "best eligible stable optimized candidate across representations; native-predict assignment model selected separately if hierarchy wins",
+  "optimized_slots_without_eligible_candidate": [
+    "shared/kmeans",
+    "shared/agglomerative"
+  ]
+}

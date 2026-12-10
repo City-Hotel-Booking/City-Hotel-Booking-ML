@@ -1,0 +1,168 @@
+{
+  "seeds": [
+    42,
+    7,
+    21,
+    84,
+    123
+  ],
+  "k_values": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "n_init": 10,
+  "fixed_parameters": {
+    "algorithm": "lloyd",
+    "copy_x": true,
+    "init": "k-means++",
+    "max_iter": 300,
+    "n_init": 10,
+    "tol": 0.0001,
+    "verbose": 0
+  },
+  "effective_config": {
+    "project": {
+      "name": "city-hotel-booking-demand",
+      "random_seed": 42
+    },
+    "data": {
+      "raw_path": "data/H2.csv",
+      "expected_rows": 79330,
+      "expected_columns": 31,
+      "null_token": "NULL",
+      "strip_padded_text": true
+    },
+    "targets": {
+      "regression": "ADR",
+      "classification": "IsCanceled"
+    },
+    "decisions": {
+      "prediction_point": {
+        "regression": "at_booking_entry",
+        "classification": "at_booking_entry",
+        "clustering": "at_booking_entry"
+      },
+      "prediction_point_status": "starting_assumption",
+      "adr_population": "all_bookings_with_finite_adr",
+      "duplicate_policy": "preserve_rows_group_identical_for_split",
+      "invalid_row_policy": "flag_without_automatic_removal",
+      "split_method": "stratified_group_random",
+      "split_parameters": {
+        "train": 0.7,
+        "validation": 0.15,
+        "test": 0.15,
+        "stratify_column": "IsCanceled",
+        "group_columns": "all_31_source_columns"
+      },
+      "feature_policy_reference": "src.features.policy",
+      "feature_policy_version": "m1-draft-1",
+      "split_version": "m1-group-stratified-v1"
+    },
+    "preprocessing": {
+      "numeric_imputation": "median",
+      "numeric_scaling": "standard",
+      "categorical_imputation": "constant_missing",
+      "categorical_encoding": "one_hot",
+      "unknown_categories": "ignore",
+      "high_cardinality_encoding": "one_hot_rare",
+      "high_cardinality_min_frequency": 20,
+      "skewed_numeric_features": [
+        "LeadTime"
+      ]
+    },
+    "baselines": {
+      "regression": null,
+      "classification": null,
+      "clustering": null
+    },
+    "evaluation": {
+      "protocol_version": "m2-group-cv-v1",
+      "n_splits": 5,
+      "seed": 42,
+      "regression_scoring": "neg_mean_absolute_error",
+      "classification_scoring": "f1",
+      "search_n_jobs": 1,
+      "final_fit": "train_only"
+    },
+    "paths": {
+      "artifacts": "artifacts",
+      "data_outputs": "outputs/data",
+      "eda_outputs": "outputs/eda",
+      "regression_outputs": "outputs/regression",
+      "classification_outputs": "outputs/classification",
+      "clustering_outputs": "outputs/clustering",
+      "reports": "reports"
+    }
+  },
+  "features": [
+    "LeadTime",
+    "ArrivalDateMonth",
+    "Adults",
+    "Children",
+    "Babies",
+    "Meal",
+    "MarketSegment",
+    "DistributionChannel",
+    "IsRepeatedGuest",
+    "ReservedRoomType",
+    "CustomerType"
+  ],
+  "input_shape": [
+    55532,
+    11
+  ],
+  "transformed_shape": [
+    55532,
+    45
+  ],
+  "metric_notes": {
+    "2/42": {},
+    "2/7": {},
+    "2/21": {},
+    "2/84": {},
+    "2/123": {},
+    "3/42": {},
+    "3/7": {},
+    "3/21": {},
+    "3/84": {},
+    "3/123": {},
+    "4/42": {},
+    "4/7": {},
+    "4/21": {},
+    "4/84": {},
+    "4/123": {},
+    "5/42": {},
+    "5/7": {},
+    "5/21": {},
+    "5/84": {},
+    "5/123": {}
+  },
+  "data_sha256": "6796f5b9b2b9e7281662b29730fc2880f8e614107d0d14d09be2ede1a6e605a4",
+  "training_row_ids_sha256": "d6cb3801c5510e94dcd0ab65324e8d349585f87d67d800bcff0d289823b2e11c",
+  "ari_population": "all frozen training rows; all 10 seed pairs per K",
+  "silhouette_sample_seed": 42,
+  "silhouette_sample_rows": 3000,
+  "validation_or_test_used": false,
+  "command": [
+    "C:\\Users\\MASTER\\OneDrive\\Documents\\ChatGPT\\Machine learning 2\\City-Hotel-Booking-ML\\venv\\aya-m2\\Scripts\\python.exe",
+    "-m",
+    "src.clustering.kmeans_stability",
+    "--output",
+    "outputs/clustering_m2/kmeans_stability_20261209"
+  ],
+  "environment": {
+    "python": "3.13.6",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  },
+  "limitations": [
+    "Initialization stability only; no resampling or out-of-time stability tested.",
+    "High stability does not establish useful business groups.",
+    "Inherited training split uses outcome stratification and all-source-field grouping.",
+    "No final K is selected by this experiment."
+  ]
+}

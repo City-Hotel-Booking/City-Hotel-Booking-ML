@@ -1,0 +1,6 @@
+feature,training_values_beyond_bound,max_absolute_standardized_value
+numeric__LeadTime,0,2.733099374140468
+numeric__Adults,232,4.408159335229629
+numeric__Children,1067,9.079559517730978
+numeric__Babies,198,120.02990175858358
+numeric__IsRepeatedGuest,1328,6.388760839180962
