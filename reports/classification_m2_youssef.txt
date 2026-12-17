@@ -124,7 +124,7 @@ Load only trusted local joblib files. The loader verifies artifact/evidence hash
 
 Reproduction commands (PowerShell, repository root)
 .\.venv\Scripts\python.exe -B -m pytest tests/test_classification_milestone2.py -q -p no:cacheprovider
-.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider
+.\.venv\Scripts\python.exe -B -m pytest tests -q -p no:cacheprovider
 .\.venv\Scripts\python.exe -B -m src.classification.milestone2 develop --smoke --output outputs/tmp/classification_smoke_NEW
 .\.venv\Scripts\python.exe -B -m src.classification.milestone2 develop --output outputs/classification_m2_NEW
 Final command completed after explicit owner approval; do not repeat or overwrite:

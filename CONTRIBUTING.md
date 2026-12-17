@@ -1,110 +1,79 @@
 # Team Contributions and Workflow
 
-> Ownership, experiment integrity and review rules for the City Hotel project.
+> Responsibilities, shared experiment rules and review for City Hotel Booking.
 
-## Contributions and ownership
+## Contributions
 
-| Member | GitHub account | Main responsibility and supporting files |
+| Member | GitHub | Responsibility |
 | --- | --- | --- |
-| Zeina | `zeihany0375` | Loading, validation and EDA: `src/data/`, source evidence and data reports |
-| Michael | `MichaelHany48` | Shared split, feature policy, preprocessing and leakage audit |
-| Paula | `PaulaAdelDev` | `src/regression/`, regression tests, results and reports |
-| Youssef | `youssefklopp-del` | `src/classification/`, classification tests, results and report |
-| Aya | `ayaoraby63` | `src/clustering/`, clustering checks, tests, profiles and reports |
-| Makarious | `makarioussafa` | Shared command routing, configuration integration, result writer, documentation and submission verification |
+| Zeina | [zeihany0375](https://github.com/zeihany0375) | Data loading, validation, EDA, M2 data review, frozen split, task-data preparation and booking-input validation |
+| Michael | [MichaelHany48](https://github.com/MichaelHany48) | Feature policy, preprocessing, group-aware CV/search, PCA/LDA support and leakage audit |
+| Paula | [PaulaAdelDev](https://github.com/PaulaAdelDev) | Regression baselines, tuning, PCA comparison, final evaluation and saved-model inference |
+| Youssef | [youssefklopp-del](https://github.com/youssefklopp-del) | Classification baselines, tuning, PCA/LDA, threshold selection, final evaluation and saved-model inference |
+| Aya | [ayaoraby63](https://github.com/ayaoraby63) | Clustering searches, stability, profiles, visualization and saved assignment pipeline |
+| Makarious | [makarioussafa](https://github.com/makarioussafa) | Shared command/result integration, Streamlit dashboard, inference integration, documentation and verification |
 
-Michael maintains `src/data/split.py` and `src/data/prepare.py` within the
-shared data package. Preserve each member's implementation and contribution
-history. Explain focused corrections rather than replacing completed work.
+## Shared Environment and Experiment Rules
 
-The integrated M1 report is maintained in
-`Milestone_1_Report/milestone1_report.md`, with task owners checking their sections.
+- Start from reviewed `main`; use Python **3.13.6** and the pinned
+  `requirements.txt` / `requirements-dev.txt` environment.
+- Preserve source bytes, row IDs, `m1-group-stratified-v1` and `m1-draft-1`.
+  Record any proposed policy change before running experiments.
+- Fit learned preprocessing and reduction inside training folds; use shared
+  group-aware supervised CV/search interfaces.
+- Keep CV, validation and final test evidence separate. Final supervised
+  test evaluation is recorded; do not repeat it for tuning or selection.
+- Use documented unsupervised criteria for clustering, recording the
+  population, representation, metric sampling and stability method.
+- Reuse frozen pipelines and the saved classification threshold for inference,
+  without training on application startup.
+- Keep unsupported assumptions explicit; never fabricate missing metrics
+  or overwrite previous experiment evidence.
 
-## Experiment rules
+See the [development protocol](reports/development_protocol_m2.md),
+[decision tracker](reports/decisions.md) and
+[M2 leakage audit](reports/leakage_audit_m2.md).
 
-- Preserve source bytes, source row IDs and frozen assignments.
-- Use the active feature policy and record prediction point and population.
-- Fit learned preprocessing inside the training pipeline and each training fold.
-- Use group-aware folds when introducing cross-validation.
-- Reserve final supervised test evaluation for M2.
-- Use unsupervised criteria for clustering selection.
-- Document exclusions within existing splits, policy departures and their reasons.
-- Keep provisional assumptions distinct from recorded scientific approval.
+## Results and Local Models
 
-See [decisions](reports/decisions.md) and
-[leakage audit](reports/leakage_audit_m1.md) for the current protocol.
+| Task | M2 evidence | Local model |
+| --- | --- | --- |
+| Regression | `outputs/regression_m2/` | `regression.joblib` beside its freeze/validation records |
+| Classification | `outputs/classification_m2_youssef_20261206/` | `classification.joblib` beside its freeze/validation records |
+| Clustering | `outputs/clustering_m2/final_20261209/` | Bundle under `artifacts/clustering_m2/final_20261209/` |
 
-## Shared interfaces
+Preserve M1 evidence. Use the common result writer with `overwrite=False`
+for new records, retaining settings, versions, population, metrics, timings
+and commands. Document departures and limitations in the task report.
 
-Each task runner exposes `run(config, project_root)` and uses the supplied
-configuration. Request data through:
+## Review Workflow
 
-```python
-X_train, y_train = get_task_data(
-    task, project_root, "train", config=config
-)
+1. Create a focused branch from current merged `main`.
+2. Preserve owner implementations and explain necessary corrections.
+3. Run relevant checks and inspect the diff, including new files.
+4. Stage specific files, push the branch and open a pull request.
+5. Resolve feedback and obtain another member's review.
+6. Use **Create a merge commit** to preserve contribution history.
+
+Michael reviews Makarious's changes; Makarious reviews Michael's.
+Either may review model-owner work. Authors do not approve their own PRs.
+
+## Verification and Packaging
+
+```powershell
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -B -m pytest tests -q -p no:cacheprovider
+git diff --check
 ```
 
-The function is provided by `src.data.prepare`; validation uses the same
-interface with `"validation"`. Clustering returns `(X, None)`.
+For dashboard changes, check all pages/selectors, stored prediction examples,
+invalid inputs and unavailable-model handling. Software checks do not replace
+scientific experiments. Launch instructions are in [README](README.md).
 
-Create a fresh transformer with `build_preprocessor` from
-`src.preprocessing.builders`. Use `model_family="linear"` or `"distance"`
-for scaled inputs and `"tree"` for unscaled inputs. Clustering uses the
-separate dense distance representation.
+Commit code, configuration, requirements, tests, documentation and relevant
+result tables/figures. Exclude raw H2, fitted binaries, environments, caches,
+scratch files, secrets and local submission packages; retain `artifacts/README.md`.
 
-## Results and task reports
-
-Save results through `save_result` in `src/evaluation/results.py`.
-Required fields are:
-
-```text
-task, model, parameters, data_checksum, feature_policy_version,
-split_version, evaluation_subset, seed, metrics, train_seconds,
-command, figure_paths
-```
-
-Also record actual inputs, preprocessing, population, row counts and
-departures from the shared policy. Classification records positive class,
-threshold and confusion matrix; clustering records profiles, metric sampling
-and cluster sizes. Use ordinary JSON-compatible values. Unavailable metrics
-use `None` with an explanation; NaN and infinity are rejected.
-
-| Task | Result location | Main evidence |
-| --- | --- | --- |
-| Regression | `outputs/regression/` | MAE, RMSE, R² and residual figure |
-| Classification | `outputs/classification/` | Accuracy, precision, recall, F1, ranking metrics and confusion matrix |
-| Clustering | `outputs/clustering/` | Internal metrics, cluster profiles and 2D visualization |
-
-Task reports explain settings, measured results, limitations, exact commands
-and future work. Planned experiments must not be presented as completed.
-
-## GitHub review workflow
-
-1. Start a task branch from the latest merged `main`.
-2. Make focused changes using your own account.
-3. Run relevant checks, inspect the diff and stage specific files.
-4. Push the task branch and open a pull request.
-5. Resolve review feedback and obtain another member's approval.
-6. Use **Create a merge commit** to preserve original commits.
-
-Michael reviews Makarious's pull requests; Makarious reviews Michael's.
-Either may review model-owner work. A pull-request author does not approve
-their own request. Reproducing another member's experiment is integration
-work and does not transfer implementation ownership.
-
-## Verification and submission
-
-Install the shared environment using `requirements-dev.txt`.
-Use pytest for the full suite and `scripts/verify_outputs.py` for independent
-data reconciliation and unittest-compatible checks. Run commands from the
-repository root; [README](README.md) contains setup and execution instructions.
-
-Commit code, configuration, dependencies, tests, reports and relevant result
-tables/figures. Keep raw H2, environments, caches, temporary output, secrets
-and fitted artifacts local. Preserve `artifacts/README.md`.
-
-For each milestone, package the submitted repository version as a ZIP,
-including its applicable report. The submission README must contain the
-repository URL and submitted commit SHA. Final inference artifacts are
-excluded from the ZIP and must be available locally for the M2 discussion.
+The final ZIP must identify the repository and submitted commit, include
+the applicable report, and exclude fitted artifacts. Keep original model
+bundles locally for the discussion and live predictions.

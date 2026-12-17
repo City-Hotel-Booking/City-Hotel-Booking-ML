@@ -1,90 +1,65 @@
-# Generated evidence and experiment results
+# Results and Evaluation Evidence
 
-Keep reproducible evidence in the task-specific folders below.
+Saved data checks, experiment comparisons, figures and evaluation records.
 
-| Folder | Owners | Contents |
+## Shared Data Evidence
+
+| Location | Contents |
+| --- | --- |
+| `data/` | Source validation, schema, unusual-record review, frozen split and preparation checks |
+| `eda/` | Descriptive tables, figures and their manifest |
+| `evaluation_m2/` | Shared training-fold assignments and preprocessing verification |
+| `verification.json` | Historical independent data-verification receipt |
+
+Preserve source row IDs, source identity and frozen assignments.
+EDA describes the dataset; it is not predictive model evaluation.
+
+## Milestone 2 Results
+
+| Location | Owner | Contents |
 | --- | --- | --- |
-| `data/` | Zeina and Michael | Validation, schema, unusual-record review, frozen assignments, split metadata and preparation checks |
-| `eda/` | Zeina | Descriptive tables, figures and their manifest |
-| `regression/` | Paula | Regression metrics and error figures |
-| `classification/` | Youssef | Classification metrics and confusion matrix |
-| `clustering/` | Aya | Clustering metrics, profiles and visualization |
+| `regression_m2/` | Paula | Baseline/tuned comparisons, PCA, frozen selection, final test and reproduction receipt |
+| `classification_m2_youssef_20261206/` | Youssef | Baseline/tuned comparisons, PCA/LDA, threshold selection, final test and inference checks |
+| `clustering_m2/final_20261209/` | Aya | Final clustering comparison, selection, profiles, stability and figures |
 
-## Source evidence
+CV and validation results are development evidence. Supervised final test
+results are stored separately in each task's `final_test.json`.
+Do not use final test scores for further model or threshold selection.
 
-Files under `data/` include:
+Clustering comparison-sample scores and full-training scores describe
+different evaluation populations. Interpret them using the clustering report.
 
-- `validation.json`
-- `schema.csv`
-- `review.json`
-- `split_manifest.csv`
-- `split_metadata.json`
-- `preprocessing_checks.json`
+Earlier clustering investigations remain under the other dated
+`clustering_m2/` subdirectories. They document development history and are
+not additional final selections.
 
-The frozen split contains source row IDs and subset assignments only.
-Preserve its source identity and assignments.
+## Milestone 1 Results
 
-`eda/manifest.json` lists the descriptive tables and figures.
-These describe the source; they are not model-performance results.
+| Location | Contents |
+| --- | --- |
+| `regression/` | Original regression baseline and additional fixed comparisons |
+| `classification/` | Original cancellation baseline |
+| `clustering/` | Original clustering baseline, profiles and preparation checks |
 
-`verification.json` records the environment and findings of its saved
-verification run. Regenerate it through the verification script when needed;
-do not manually change its test counts or dependency versions.
+These records preserve the earlier experiments. Their timings, environments
+and test counts describe their recorded runs.
 
-## Model results
+## Local Models and Temporary Files
 
-Each model owner saves `metrics.json` in their task folder using
-`src/evaluation/results.py`.
+The trusted regression and classification pipelines are supplied locally
+beside their matching task freeze records. Clustering artifacts belong under
+`artifacts/clustering_m2/`.
 
-Record:
+Fitted model files are excluded from Git. Preserve their original bytes and
+matching metadata when transferring them between machines.
 
-- Task, model and fixed parameters.
-- Source checksum and split/feature-policy versions.
-- Evaluation subset and random seed.
-- Actual metrics and training time.
-- Exact reproduction command.
-- Repository-relative figure paths.
-- Exact features, preprocessing and population.
-- Task-specific thresholds, exclusions or sampling.
+Use ignored `outputs/tmp/` for scratch output. Keep raw H2 outside result
+folders, at the configured data path.
 
-Use None for an unavailable metric and explain it in `metric_notes`.
-Do not substitute a fabricated zero.
+## Maintaining Results
 
-For M1, supervised metrics use validation or training cross-validation.
-Final supervised test results remain reserved for Milestone 2.
-Clustering evaluation uses the documented development population and
-unsupervised criteria.
-
-## Figures and tables
-
-Regression includes an error figure.
-Classification includes a labeled confusion matrix.
-Clustering includes `cluster_profiles.csv` and a two-dimensional figure.
-
-Use descriptive filenames, labeled axes and captions where appropriate.
-The task report must explain the results and any limitations.
-
-## Local artifacts and scratch files
-
-Fitted models and preprocessing pipelines belong in the ignored
-`artifacts/` directory.
-
-Use ignored `outputs/tmp/` and `outputs/logs/` for scratch output.
-Do not store raw or processed dataset copies in result folders.
-
-Relevant result JSON/CSV files and report figures may be committed.
-Review regenerated output differences before staging them.
-
-## M2 shared preparation evidence
-
-`evaluation_m2/fold_manifest.csv` contains source row IDs and each supervised
-task's held-out training-fold assignment. IDs are metadata, not model inputs.
-`evaluation_m2/verification.json` records group containment, representation
-checks, PCA variance, environment and protected-file hashes. It contains no
-validation/final-test model scores. Reproduce with `python -m src.tuning.checks`
-using the shared environment; choose a fresh `--output-dir` for later reruns.
-
-Owner M2 search records use new task-specific filenames and retain the common
-result fields plus stage, search space/trials, scoring, fold fingerprint,
-representation, runtime environment and code revision. Existing evidence is
-protected with `save_result(..., overwrite=False)`. See the Member 2 guide.
+- Keep reported values consistent with the task reports.
+- Preserve freeze records and the evidence referenced by their checksums.
+- Use new output directories for development reruns.
+- Do not manually replace historical metrics, timings or environment values.
+- Explain unavailable metrics instead of substituting zero.

@@ -47,7 +47,7 @@ python main.py validate
 python main.py analyze
 python main.py prepare
 python scripts/verify_outputs.py
-python -m pytest -q
+python -m pytest tests -q
 ```
 
 The independent verifier reconciles source counts, missing/not-applicable semantics, unusual-record flags, duplicate summaries and output inventories. The combined tests cover Member 1 loading/validation, command and preprocessor integration, and Member 2 preparation. `outputs/verification.json` records the current result and dependency versions.
