@@ -1,74 +1,64 @@
-# Project reports
+# Project Reports
 
-This directory contains data findings, experiment policies and task reports.
-The integrated progress report is maintained separately in
-`../Milestone_1_Report/milestone1_report.md`.
+Technical reports, experiment results and evaluation policies for the
+City Hotel Booking project.
 
-## Report ownership
+## Milestone 2
 
-| File | Owner | Purpose |
+| Report | Owner | Contents |
 | --- | --- | --- |
-| `eda_notes.md` | Zeina | Data understanding, summaries and EDA figures |
-| `data_review.md` | Zeina | Unusual records, duplicate evidence and interpretation |
-| [`data_review_m2.md`](data_review_m2.md) | Zeina | Training population, booking-time features and demo notes |
-| `member1_integration.md` | Zeina, with integration updates | Source identity and data-interface compatibility |
-| `decisions.md` | Shared policy maintained through integration | Starting assumptions and rules for experiment changes |
-| `leakage_audit_m1.md` | Michael, with task-owner contributions | Leakage risks and mitigations across all three tasks |
-| `handoff_member2.md` | Michael, with integration updates | Shared preparation interfaces and model deliverables |
-| [`development_protocol_m2.md`](development_protocol_m2.md) | Michael | Common group-aware folds, scoring, search and final-fit contract |
-| [`leakage_audit_m2.md`](leakage_audit_m2.md) | Michael, extended with owner evidence | Controls and remaining limitations through the M2 workflow |
-| [`handoff_member2_m2.md`](handoff_member2_m2.md) | Michael | Implemented shared support, verification receipts and owner handoff |
-| `regression_m1.md` | Paula | Regression experiment and interpretation |
-| `classification_m1.md` | Youssef | Classification experiment and interpretation |
-| `clustering_m1.md` | Aya | Clustering experiment and interpretation |
-| `../Milestone_1_Report/milestone1_report.md` | Makarious, checked by all owners | Integrated progress report |
+| [Data review](data_review_m2.md) | Zeina | Training population, input semantics and booking-time limitations |
+| [Development protocol](development_protocol_m2.md) | Michael | Group-aware CV, tuning, preprocessing and final-fit rules |
+| [Leakage audit](leakage_audit_m2.md) | Michael | Shared safeguards and remaining evaluation limitations |
+| [Shared evaluation handoff](handoff_member2_m2.md) | Michael | Interfaces and recorded preparation checks |
+| [Regression](regression_m2.md) | Paula | Three baseline/tuned pairs, PCA, selected model and final test |
+| [Classification](classification_m2_youssef.txt) | Youssef | Three baseline/tuned pairs, PCA/LDA, threshold selection and final test |
+| [Classification handoff](handoff_member4_m2.txt) | Youssef | Saved-model loading, input contract and application integration |
+| [Clustering](clustering_m2.md) | Aya | Three algorithm families, parameter searches, stability and assignment model |
 
-## Current work
+Supervised final test results are recorded separately from development
+comparisons. Clustering uses the documented training population and
+unsupervised selection criteria.
 
-Data validation, EDA and shared preparation evidence are available.
-Regression, classification and clustering baseline implementations, saved
-results and task reports are integrated into main. Their scientific
-assumptions remain provisional as recorded in `decisions.md`.
+The Streamlit application is implemented in app/dashboard.py and integrates
+saved-result visualization with regression and classification inference.
+Clustering assignment is available through the shared CLI.
 
-The integrated report distinguishes completed work, starting assumptions,
-experiment results and remaining work.
+Local verification of the integrated application has passed. The consolidated
+final project report is available in Markdown, PDF and Word formats under
+`final report/` at the repository root.
 
-## Experiment reports
+## Data and Experiment Decisions
 
-Each model owner records:
+| Report | Contents |
+| --- | --- |
+| [EDA](eda_notes.md) | Source summaries, descriptive tables and figures |
+| [Unusual-record review](data_review.md) | Missing values, duplicates, unusual records and overlapping flags |
+| [Source compatibility](member1_integration.md) | Source identity, normalization and shared data interfaces |
+| [Decision tracker](decisions.md) | Implemented policies, provisional assumptions and unresolved decisions |
 
-1. Purpose, prediction or analysis point and population.
-2. Algorithm and fixed baseline settings.
-3. Features, preprocessing, source checksum and relevant versions.
-4. Actual results with links to saved metrics, figures and tables.
-5. Interpretation and limitations.
-6. Departures from the starting policy and the reasons for them.
-7. Exact reproduction command and actual contribution.
-8. Planned Milestone 2 work.
+## Milestone 1 Evidence
 
-Follow `decisions.md` for the starting experiment policy.
-Use the result format described in `../outputs/README.md`.
+The original task reports remain available for comparison:
 
-## Generated reports
+- [Regression baseline](regression_m1.md)
+- [Additional fixed regression comparisons](regression_enhancement_m1.md)
+- [Classification baseline](classification_m1.md)
+- [Clustering baseline](clustering_m1.md)
+- [Preliminary leakage audit](leakage_audit_m1.md)
 
-Running `main.py analyze` regenerates `eda_notes.md` and `data_review.md`.
-Changes to generated wording must also be made in the generating code,
-otherwise a later analysis run will overwrite them.
+The original integrated Milestone 1 report is retained separately as a
+local archive. The individual Milestone 1 task reports remain available
+in this directory.
 
-The current experiment policy is maintained in `decisions.md`.
-Historical observations in generated evidence must not be presented as
-new model-performance results.
+## Maintaining Evidence
 
-## Milestone 1 assembly
+Reported values must match the saved results under `outputs/`.
+Historical test counts and environments describe their recorded runs.
 
-The integrated report includes:
+`main.py analyze` regenerates `eda_notes.md` and `data_review.md`.
+Changes to their generated wording must also be reflected in the
+corresponding generator.
 
-- Verified dataset understanding and preparation.
-- Experimental setup and starting assumptions.
-- Initial regression, classification and clustering results.
-- A substantive preliminary leakage audit.
-- Actual member contributions.
-- Remaining work and the Milestone 2 plan.
-- Tested environment and reproduction instructions.
-
-Each owner checks their contribution and interpretation before submission.
+Retain documented scientific limitations. A merged implementation or
+passing test suite does not establish booking-time feature availability.

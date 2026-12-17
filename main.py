@@ -15,7 +15,7 @@ RUNNERS = {
 }
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="City Hotel H2 project: Milestone 1 command interface."
+        description="City Hotel H2: data preparation, baselines and clustering."
     )
     parser.add_argument(
         "--config", default="config.yaml", help="Configuration path relative to the project."

@@ -8,7 +8,7 @@ Owners add focused tests with their implementations. Member 2's policy, split, a
 - Member 5: outcome columns excluded from fitting and parameter selection; recorded sampling if used.
 - Member 6: command routing and common result-record format.
 
-Run python -m pytest from the project root with development dependencies installed. Passing split tests does not establish that the model experiments are complete.
+Run python -m pytest tests from the project root with development dependencies installed. Passing split tests does not establish that the model experiments are complete.
 
 M2 adds `test_tuning_folds.py`, `test_representations.py`,
 `test_tuning_search.py` and `test_development_checks.py`. These test source/group

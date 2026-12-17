@@ -329,8 +329,8 @@ See [the exact setup, run, view, prediction and verification commands](../docs/c
 The pinned shared requirements are unchanged. Start by running:
 
 ```powershell
-.\venv\aya-m2\Scripts\python.exe -B main.py cluster view
-.\venv\aya-m2\Scripts\python.exe -B main.py cluster predict --input examples/clustering_m2_bookings.csv --output outputs/tmp/clustering_assignments.csv
+.\.venv\Scripts\python.exe -B main.py cluster view
+.\.venv\Scripts\python.exe -B main.py cluster predict --input examples/clustering_m2_bookings.csv --output outputs/tmp/clustering_assignments.csv
 ```
 
 Regeneration requires new output/artifact directories so earlier evidence is

@@ -6,4 +6,6 @@
 *.json text eol=lf
 *.csv text eol=lf
 outputs/evaluation_m2/fold_manifest.csv linguist-generated=true
-
+# Preserve the original bytes of frozen regression evidence.
+/outputs/regression_m2/*.json -text -eol
+/outputs/regression_m2/*.csv -text -eol

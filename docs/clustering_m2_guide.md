@@ -5,12 +5,12 @@ results, and saved-model booking assignment.
 
 ## Setup
 
-Open the repository root in VS Code. Select Python 3.13.6 from
-`venv/aya-m2/Scripts/python.exe`. Install the unchanged shared requirements in
-your own environment if necessary:
+Open the repository root in VS Code and select the project's
+`.venv/Scripts/python.exe` interpreter. Use Python 3.13.6 and the pinned
+shared requirements. If dependencies are not already installed:
 
 ```powershell
-.\venv\aya-m2\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 ```
 
 Keep the unchanged City Hotel `H2.csv` at `data/H2.csv`; it is not packaged.
@@ -20,7 +20,7 @@ the split. The code verifies source identity through the shared loader.
 ## View existing results without training
 
 ```powershell
-.\venv\aya-m2\Scripts\python.exe -B main.py cluster view
+.\.venv\Scripts\python.exe -B main.py cluster view
 ```
 
 Open `outputs/clustering_m2/final_20261209/comparison.csv` for baseline/optimized
@@ -35,16 +35,19 @@ $env:OPENBLAS_NUM_THREADS = '1'
 $env:OMP_NUM_THREADS = '1'
 $env:MKL_NUM_THREADS = '1'
 $env:MPLCONFIGDIR = "$PWD\outputs\tmp\matplotlib"
-.\venv\aya-m2\Scripts\python.exe -B main.py cluster run
+.\.venv\Scripts\python.exe -B main.py cluster run
 ```
 
+
 An existing output or artifact directory is rejected to preserve earlier
-evidence. On another machine the default artifacts must be regenerated, but
-packaged result evidence already exists. Use new paths for a complete rerun:
+evidence. To use the frozen model on another machine, copy the matching
+trusted artifacts without modifying them. Viewing saved comparisons does
+not require fitted artifacts. A new development run is optional and must
+use separate output and artifact directories:
 
 ```powershell
-.\venv\aya-m2\Scripts\python.exe -B main.py cluster run --output outputs/clustering_m2/reproduction --artifacts artifacts/clustering_m2/reproduction
-.\venv\aya-m2\Scripts\python.exe -B main.py cluster view --output outputs/clustering_m2/reproduction
+.\.venv\Scripts\python.exe -B main.py cluster run --output outputs/clustering_m2/reproduction --artifacts artifacts/clustering_m2/reproduction
+.\.venv\Scripts\python.exe -B main.py cluster view --output outputs/clustering_m2/reproduction
 ```
 
 The run evaluates 84 settings: 42 per representation. Parameters and selection
@@ -69,7 +72,7 @@ Scores in different representations describe different geometries.
 ## Assign new bookings without retraining
 
 ```powershell
-.\venv\aya-m2\Scripts\python.exe -B main.py cluster predict --input examples/clustering_m2_bookings.csv --output outputs/tmp/clustering_assignments.csv
+.\.venv\Scripts\python.exe -B main.py cluster predict --input examples/clustering_m2_bookings.csv --output outputs/tmp/clustering_assignments.csv
 Get-Content outputs/tmp/clustering_assignments.csv
 ```
 
@@ -92,8 +95,8 @@ if hierarchy wins the analysis comparison.
 ## Verify
 
 ```powershell
-.\venv\aya-m2\Scripts\python.exe -B -m src.clustering.verify_complete
-.\venv\aya-m2\Scripts\python.exe -B -m pytest -q -p no:cacheprovider
+.\.venv\Scripts\python.exe -B -m src.clustering.verify_complete
+.\.venv\Scripts\python.exe -B -m pytest tests -q -p no:cacheprovider
 ```
 
 The verifier checks source identity, sample membership, the 84-setting search, eligible
@@ -107,7 +110,7 @@ For a reproduction, give it matching `--output` and `--artifacts` paths.
 To create comparison PCA panels for that new run, use:
 
 ```powershell
-.\venv\aya-m2\Scripts\python.exe -B scripts/plot_clustering_m2.py --output outputs/clustering_m2/reproduction --artifacts artifacts/clustering_m2/reproduction
+.\.venv\Scripts\python.exe -B scripts/plot_clustering_m2.py --output outputs/clustering_m2/reproduction --artifacts artifacts/clustering_m2/reproduction
 ```
 
 The plotting command refits the selected settings and checks their scores
@@ -128,24 +131,16 @@ Makarious handles the combined application and final team submission.
 
 Repository: https://github.com/City-Hotel-Booking/City-Hotel-Booking-ML
 
-Keep `artifacts/clustering_m2/` locally for the discussion, including
-`assignment_pipeline.joblib`, `visualization_pca.joblib`, metadata and training
-assignments. Exclude fitted artifacts, H2, environments, caches and temporary
-files from Git and the submitted ZIP. Use `scripts/package_clustering_m2.py`
-to prepare a review bundle. Its manifest records the base commit and
-uncommitted clustering changes. Add the actual submitted commit SHA after
-the team review and commit.
+Keep the fitted artifacts under `artifacts/clustering_m2/` locally for
+application use and the discussion. Preserve the matching
+`assignment_pipeline.joblib`, `visualization_pca.joblib`, `metadata.json`
+and `training_assignments.csv`.
 
-```powershell
-.\venv\aya-m2\Scripts\python.exe -B scripts/package_clustering_m2.py
-```
+Exclude fitted artifacts, raw H2, environments, caches and temporary files
+from Git and the submitted ZIP. Include source code, configuration,
+dependencies, reports and result tables/figures.
 
-The package combines committed HEAD with the listed clustering changes.
-Unrelated uncommitted regression changes stay outside the package.
-`CLUSTERING_REVIEW_MANIFEST.json` records the base revision and clustering
-file checksums.
-
-Before preparing a PR, read the [submission review](../reports/clustering_m2_submission_review.md).
-Run `scripts/check_clustering_submission.py` to check the diff against
-`origin/main` and obtain an exact list of clustering files. Avoid `git add .`
-when unrelated working changes are present.
+Prepare the final team package from the reviewed submission revision.
+Record the repository URL and submitted commit SHA in the submission
+README. The historical clustering review bundle is not the final team
+submission.

@@ -98,22 +98,30 @@ when the pipeline is called directly. Zeina's validator owns field-level
 semantics; see [booking input](booking_input.md). Unknown categories and missing
 Children are handled by the fitted preprocessor, without refitting.
 
-After the owner freezes selection and runs the agreed final evaluation, save
-the **entire** pipeline using joblib under ignored `artifacts/`. Save task,
-feature order, source/policy/split/protocol versions, revision, representation,
-environment, class/probability ordering and chosen threshold alongside it.
-Verify predict/probability consistency after reload. `SearchOutcome.pipeline`
-alone is a training-fitted development candidate, not a final selection claim.
-Model artifacts stay local for the demo and outside the submission ZIP.
+The implemented supervised runners save their complete frozen pipelines
+locally beside their task evidence:
+
+- `outputs/regression_m2/regression.joblib`
+- `outputs/classification_m2_youssef_20261206/classification.joblib`
+
+Preserve the matching freeze records and validation evidence.
+The application reuses the owner loaders and prediction functions.
+Clustering artifacts remain under `artifacts/clustering_m2/`.
+
+`SearchOutcome.pipeline` is a training-fitted development candidate;
+it does not by itself establish final selection.
+
+Fitted model files remain excluded from Git and the submission ZIP
+and must be available locally for the demonstration.
 
 ## Verification commands
 
 Use the interpreter from the compatible environment, for example:
 
 ```powershell
-.\venv\m2-py3136\Scripts\python.exe -B -m pip check
-.\venv\m2-py3136\Scripts\python.exe -B -m pytest -q -p no:cacheprovider
-.\venv\m2-py3136\Scripts\python.exe -B -m src.tuning.checks
+.\.venv\Scripts\python.exe -B -m pip check
+.\.venv\Scripts\python.exe -B -m pytest tests -q -p no:cacheprovider
+.\.venv\Scripts\python.exe -B -m src.tuning.checks --output-dir outputs/tmp/member2-recheck
 ```
 
 The last command verifies original/PCA transformations for all five regression

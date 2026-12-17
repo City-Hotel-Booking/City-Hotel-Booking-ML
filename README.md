@@ -1,208 +1,117 @@
-# City Hotel Booking Demand
+<div align="center">
 
-Aya's Milestone 2 clustering contribution: see the
-[run and demonstration guide](docs/clustering_m2_guide.md) and
-[clustering report](reports/clustering_m2.md). From an installed environment,
-`python main.py cluster view` displays the saved comparison without training.
-`python main.py cluster run` regenerates experiments and local artifacts;
-existing evidence is preserved, so use new output/artifact paths for reruns.
+# 🏨 City Hotel Booking
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
-![Regression](https://img.shields.io/badge/Task-Regression-2563EB)
-![Classification](https://img.shields.io/badge/Task-Classification-7C3AED)
-![Clustering](https://img.shields.io/badge/Task-Clustering-0F766E)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
+![Regression](https://img.shields.io/badge/Regression-2563EB)
+![Classification](https://img.shields.io/badge/Classification-0F766E)
+![Clustering](https://img.shields.io/badge/Clustering-7C3AED)
 
-> A CSE382 machine learning project exploring hotel rates, booking cancellations
-> and booking segments using the City Hotel H2 dataset.
+**Recorded rate estimation · Cancellation prediction · Booking groups**
 
-**79,330 bookings · 31 source variables · Three initial baselines**
+</div>
 
-## Project at a glance
+## Project
 
-| Task | Question | Implemented baseline |
+A CSE382 project combining data analysis, reusable preprocessing, model
+comparison and saved-model inference in a Streamlit application.
+
+The project uses City Hotel H2 only: **79,330 bookings and 31 source variables**.
+
+- Three baseline/tuned model families per supervised task, using grid search
+  and five-fold group-aware training CV.
+- Controlled PCA comparisons for Linear and Logistic Regression, plus LDA
+  for Logistic Regression.
+- K-Means, agglomerative and Gaussian mixture clustering, with parameter
+  searches, stability checks and booking profiles.
+- Immediate ADR and cancellation predictions from the original frozen
+  pipelines, without retraining. M1 evidence is preserved.
+
+## Selected Results
+
+| Task / selected model | Evaluation population | Results |
 | --- | --- | --- |
-| Regression | What recorded Average Daily Rate is associated with a booking? | Linear Regression |
-| Classification | Will a booking be canceled? | Logistic Regression |
-| Clustering | Which bookings share similar characteristics? | K-Means |
+| Regression · tuned Random Forest | 11,899 held-out test bookings | MAE **11.5966** · RMSE **19.1787** · R² **0.7952** |
+| Classification · tuned Random Forest | 11,899 held-out test bookings, threshold **0.20** | F1 **0.6567** · Recall **0.8880** · ROC-AUC **0.7237** |
+| Clustering analysis · bounded Ward, k=3 | 5,000 training bookings; silhouette sampled on 3,000 | Silhouette **0.2416** · Davies–Bouldin **1.6187** |
+| Clustering assignment · bounded K-Means, k=2 | 55,532 training bookings; sampled silhouette | Silhouette **0.2181** · Davies–Bouldin **2.0953** |
 
-Milestone 1 covers data understanding, reusable preparation and initial experiments.
-The working prediction point is initial booking entry. H2 is a later snapshot,
-so feature-timing and population assumptions remain provisional.
+Full candidate comparisons remain in [saved results](outputs/README.md).
+Supervised selection used development data; final fits used training only.
+Hierarchy wins the clustering analysis, while a separate K-Means pipeline
+supports new-booking assignment through the clustering command.
 
-## Current results
+H2 is a later booking snapshot: booking-entry feature timing remains
+provisional. Grouped random evaluation does not establish future-period
+performance, and clusters are descriptive rather than validated business segments.
 
-| Experiment | Evaluation | Main results |
-| --- | --- | --- |
-| Linear Regression | Validation: 11,899 rows | MAE **18.1992** · RMSE **54.9850** · R² **0.2689** |
-| Logistic Regression | Validation: 11,899 rows | Accuracy **57.53%** · F1 **0.1846** · ROC-AUC **0.6394** |
-| K-Means, k=3 | Training: 55,532 rows | Sampled silhouette **0.2449** · Davies–Bouldin **1.8343** |
+## Run the App
 
-Regression error is strongly affected by an extreme validation ADR.
-Classification has low cancellation recall at its fixed 0.5 threshold and
-does not outperform the majority-class accuracy reference. Clustering shows
-overlapping groups and sensitivity to feature scaling, rather than validated
-business segments. These are development results; final supervised test
-performance has not been evaluated.
-
-Paula's additional fixed-configuration regression comparison is preserved
-alongside the original baseline. It is not systematic hyperparameter tuning.
-
-<details>
-<summary><strong>View baseline figures</strong></summary>
-
-### Regression residuals
-![Regression residuals](outputs/regression/residuals.png)
-
-### Cancellation classification
-![Validation confusion matrix](outputs/classification/confusion_matrix.png)
-
-### Booking groups
-![Training PCA view](outputs/clustering/pca_clusters.png)
-
-The clustering plot is a training-fitted 2D projection retaining 32.02% of
-variance. Clustering and internal metrics use the original prepared features.
-
-</details>
-
-## Completed work
-
-- Source validation, missing-value and duplicate review, and unusual-record analysis.
-- Fifteen EDA tables and seven descriptive figures.
-- Frozen grouped and cancellation-stratified assignments with seed 42.
-- Task-specific feature policy and a preliminary leakage audit.
-- Fresh reusable preprocessing fitted on training data.
-- Three baseline runners, saved results, task reports and tests.
-- Successful baseline execution in the shared submission environment.
-
-**Historical M1 verification:** 122 tests and two subtests passed in the integrated suite.
-Clustering preparation passed 15/15 checks. The independent data verifier
-also passed its 31 unittest checks; these counts overlap with the full suite.
-
-## M2 shared evaluation support
-
-Member 2 provides training-only group-aware CV, aligned duplicate IDs,
-bounded grid/random search, reusable original/PCA/LDA pipelines and integrity
-tests. Zeina's booking-input validator is reused by the new pipelines/checks.
-The frozen source, outer split, feature policy and M1 evidence are preserved.
-
-See the [owner usage guide](docs/member2_m2.md),
-[development protocol](reports/development_protocol_m2.md),
-[M2 leakage audit](reports/leakage_audit_m2.md) and
-[Member 2 execution handoff](reports/handoff_member2_m2.md).
-Model owners still supply their baseline/tuned comparisons, final selections
-and test results; application/release integration remains with Makarious.
-
-## Dataset and evaluation
-
-Use **H2.csv only**. Obtain the [course-specified H2 mirror](https://raw.githubusercontent.com/afaq-ahmad/Hotel-booking-demand-Case-Study/master/H2.csv)
-and place the unchanged file at `data/H2.csv`. Raw data is excluded from Git.
-
-| Training | Validation | Reserved test |
-| ---: | ---: | ---: |
-| 55,532 | 11,899 | 11,899 |
-
-Identical normalized records stay within one subset. This random split does
-not measure future-period drift. Active input counts are 16 for regression,
-16 for classification and 11 for clustering.
-
-Source identity and ordering are verified against the frozen split.
-See [data setup](data/README.md), [feature policy](src/features/policy.py),
-[experiment decisions](reports/decisions.md) and
-[leakage audit](reports/leakage_audit_m1.md).
-
-## Setup and run
-
-Run from the repository root using **Python 3.13.6**. Runtime packages are
-pinned in `requirements.txt`; development requirements add the test runner.
+From the repository root, using **Python 3.13.6**:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-.\.venv\Scripts\python.exe main.py --help
+.\.venv\Scripts\python.exe -m streamlit run app/dashboard.py
 ```
 
-### Data preparation
+Open the Local URL printed in the terminal. Stop with **Ctrl+C**.
 
-```powershell
-.\.venv\Scripts\python.exe main.py validate
-.\.venv\Scripts\python.exe main.py analyze
-.\.venv\Scripts\python.exe main.py prepare
-.\.venv\Scripts\python.exe -m src.preprocessing.checks
-```
-
-### Baseline experiments
-
-```powershell
-.\.venv\Scripts\python.exe main.py baseline --task regression
-.\.venv\Scripts\python.exe main.py baseline --task classification
-.\.venv\Scripts\python.exe -m src.clustering.check_preprocessing
-.\.venv\Scripts\python.exe main.py baseline --task clustering
-```
-
-Additional regression comparison:
-
-```powershell
-.\.venv\Scripts\python.exe -m src.regression.improve
-```
-
-### Verification
-
-```powershell
-.\.venv\Scripts\python.exe scripts/verify_outputs.py
-.\.venv\Scripts\python.exe -m pytest -q
-```
-
-The verifier checks source evidence and runs unittest-compatible tests;
-pytest runs the complete suite. Analysis and experiment commands regenerate
-their outputs, so inspect differences before committing. Runtime and small
-floating-point differences can vary across environments.
-
-For alternative settings, place `--config` before the command:
-
-```powershell
-.\.venv\Scripts\python.exe main.py --config experiment.yaml baseline --task regression
-```
-
-Paths in configuration files are relative to the project root.
-
-## Repository layout
-
-| Location | Contents |
+| Page | Contents |
 | --- | --- |
-| `src/` | Data, features, preprocessing, experiments and result handling |
-| `outputs/` | Validation evidence, frozen assignments, tables, metrics and figures |
-| `reports/` | Task reports, data findings, decisions and leakage audit |
-| `docs/` | Code and task-specific guides |
-| `tests/` · `scripts/` | Automated checks and output verification |
-| `src/tuning/` | Shared group-aware supervised CV/search and verification |
-| `app/` · `src/inference/` | Planned M2 application/inference integration |
-| `artifacts/` | Local fitted objects, excluded from Git |
+| Overview | Dataset split and selected-model results |
+| Data Analysis | Saved EDA figures and summary tables |
+| Regression | Baseline/tuned comparisons, PCA, search settings and final test |
+| Classification | Baseline/tuned comparisons, PCA/LDA, thresholds and final test |
+| Clustering | Algorithm comparisons, visualizations and group profiles |
+| Booking Prediction | Enter a booking to obtain ADR and cancellation estimates |
 
-## Team
+Viewing saved results needs neither raw H2 nor fitted model binaries.
+Booking Prediction additionally requires these trusted local bundles:
 
-| Member | Account | Contribution |
-| --- | --- | --- |
-| Zeina | [zeihany0375](https://github.com/zeihany0375) | Data loading, validation and EDA |
-| Michael | [MichaelHany48](https://github.com/MichaelHany48) | Shared preparation, feature policy and leakage review |
-| Paula | [PaulaAdelDev](https://github.com/PaulaAdelDev) | Regression experiments |
-| Youssef | [youssefklopp-del](https://github.com/youssefklopp-del) | Classification experiment |
-| Aya | [ayaoraby63](https://github.com/ayaoraby63) | Clustering experiment |
-| Makarious | [makarioussafa](https://github.com/makarioussafa) | Integration, result handling and submission verification |
-
-See [team contributions and workflow](CONTRIBUTING.md) for responsibilities
-and review rules.
-
-## Next milestone
-
-M2 will extend model comparisons, tuning, dimensionality reduction and final
-evaluation, then expose saved inference pipelines through a usable application.
-Specific experiments will be documented as they are developed.
-
-| Milestone | Deadline |
+| Directory | Required files |
 | --- | --- |
-| M1: preparation and initial baselines | 5 November 2026 |
-| M2: complete end-to-end project | 11 December 2026 |
+| `outputs/regression_m2/` | `regression.joblib`, matching `freeze.json` and `forest_tuned_validation.json` |
+| `outputs/classification_m2_youssef_20261206/` | `classification.joblib`, matching `freeze.json` and `forest_tuned_validation.json` |
 
-## Repository
+Freeze records and validation evidence are included; restore the original
+model binaries locally. Integrity failures are reported rather than bypassed.
+Unknown Children remains distinct from zero; the classifier uses its frozen
+threshold. See [application details](app/README.md).
 
-[City-Hotel-Booking-ML](https://github.com/City-Hotel-Booking/City-Hotel-Booking-ML)
+## Data and Verification
+
+For data checks or experiment reproduction, place the unchanged source at
+`data/H2.csv`; see [data setup](data/README.md). Seed 42 gives frozen counts of
+**55,532 training / 11,899 validation / 11,899 test** rows. Active input counts
+are 16 for each supervised task and 11 for clustering.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -B -m pytest tests -q -p no:cacheprovider
+.\.venv\Scripts\python.exe -B main.py cluster view
+```
+
+Software tests and local saved-model checks serve different purposes.
+See [shared evaluation](docs/member2_m2.md),
+[clustering commands](docs/clustering_m2_guide.md) and
+[experiment reports](reports/README.md) for details. Use fresh directories
+for development reruns; never retune using final test scores.
+
+## Repository Layout
+
+| Location | Purpose |
+| --- | --- |
+| `app/` | Streamlit dashboard and university logos |
+| `src/` | Data, feature policy, preprocessing, tuning and task implementations |
+| `outputs/` | Frozen assignments, EDA, comparisons, metrics and figures |
+| `reports/` · `docs/` | Technical evidence, decisions and usage guides |
+| `tests/` · `scripts/` | Automated checks, reconciliation and plotting tools |
+| `artifacts/` | Local clustering models and metadata; binaries excluded from Git |
+
+Raw data, fitted models, environments, caches and submission packages stay
+outside Git. Model artifacts remain available locally for the demonstration.
+See [team contributions and workflow](CONTRIBUTING.md) for ownership and review.
+
+[City-Hotel-Booking-ML on GitHub](https://github.com/City-Hotel-Booking/City-Hotel-Booking-ML)
